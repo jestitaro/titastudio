@@ -51,15 +51,10 @@ h2 em{font-style:italic;color:var(--terra-deep)}
 .hero-card{position:relative;isolation:isolate;min-height:calc(100svh - var(--nav-h) - 10px);border-radius:26px;overflow:hidden;color:#fff;background:var(--wood);display:flex;flex-direction:column;justify-content:space-between}
 @media(min-width:900px){.hero{padding:12px}.hero-card{min-height:calc(100svh - 24px);border-radius:32px}}
 .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center}
-.hero-word{z-index:1;overflow:hidden}
-.hero-word .wm{fill:#FBF6EE;animation:wmFade 1.6s ease .2s both}
 @keyframes wmFade{from{opacity:0}}
-.wm-mid,.wm-narrow{display:none}
-@media (max-aspect-ratio:29/20){.wm-wide{display:none}.wm-mid{display:inline}}
-@media (max-aspect-ratio:17/20){.wm-mid{display:none}.wm-narrow{display:inline}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.hero-front{z-index:2;pointer-events:none}
 @keyframes wordIn{from{opacity:0;transform:translateY(24px)}}
+.hero-logo{position:absolute;z-index:4;top:clamp(18px,3vw,30px);left:clamp(18px,3vw,36px);width:clamp(130px,16vw,210px);height:auto;filter:drop-shadow(0 3px 10px rgba(30,19,13,.55));animation:wmFade 1.4s ease .2s both}
 .hero-shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(43,28,20,.28) 0%,rgba(43,28,20,0) 26%,rgba(43,28,20,0) 76%,rgba(30,19,13,.78) 100%)}
 .hero-bottom{position:relative;z-index:4;margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:0 clamp(16px,3.5vw,44px) clamp(18px,3.5vw,44px)}
 .hero-pill{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--body);letter-spacing:.14em;text-transform:uppercase;background:rgba(43,28,20,.45);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:8px 14px;margin-bottom:14px}
@@ -318,19 +313,16 @@ dialog.gd::backdrop{background:transparent}
 
 /* JUEGO */
 #juego{background:var(--paper)}
-.game-wrap{display:grid;gap:28px;margin-top:32px;align-items:start}
-@media(min-width:900px){.game-wrap{grid-template-columns:.9fr 1.1fr;gap:44px}}
-.game-hero{border-radius:var(--radius);overflow:hidden;background:#140d09}
-.game-hero img{width:100%;height:auto;display:block}
-.game-hero figcaption{color:#F3E6D6;font:italic 400 18px/1.4 var(--display);padding:14px 18px 18px}
-@media(max-width:899px){.game-hero{display:grid;grid-template-columns:120px 1fr;align-items:center}.game-hero img{height:100%;object-fit:cover;aspect-ratio:1}.game-hero figcaption{font-size:16px;padding:12px 16px}}
+
+
 .game{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(14px,3vw,24px)}
 .game-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .levels{display:inline-flex;background:var(--cream);border-radius:99px;padding:4px}
 .levels button{border:0;background:none;min-height:38px;padding:0 14px;border-radius:99px;font:600 14px var(--body);color:var(--ink-soft);cursor:pointer}
 .levels button[aria-pressed="true"]{background:var(--wood);color:#fff}
 .game-steps{font:600 14px var(--body);color:var(--ink-soft)}
-.maze-box{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:1}
+.maze-box{position:relative;width:100%;aspect-ratio:1}
+@media(min-width:760px){.maze-box{aspect-ratio:2/1}}
 #maze{width:100%;height:100%;display:block;border-radius:14px;touch-action:none;background:#F7EEDF;outline:none}
 #maze:focus-visible{box-shadow:0 0 0 3px var(--terra)}
 .maze-win{position:absolute;inset:0;border-radius:14px;background:rgba(74,46,34,.86);color:#fff;display:grid;place-items:center;text-align:center;padding:20px}
@@ -374,36 +366,7 @@ dialog.gd::backdrop{background:transparent}
   <div class="hero-card">
     <img src="img/frente.jpg" alt="Frente de Ananda entre los pinos de Mar Azul" class="hero-photo ph" fetchpriority="high">
     <h1 class="sr-only">Ananda · Mar Azul</h1>
-    <svg class="hero-photo hero-word" viewBox="0 0 1800 1013" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <filter id="wmShadow" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="9" flood-color="#2B1C14" flood-opacity=".35"/></filter>
-        <g id="anLogo">
-<g>
-<path d="M1100,19c.7,0,1.3,0,2,0c.2,.3,.2,.3,1.1,2c11,19.8,22.6,38.7,35.2,57.5c1.6,2.3,3.2,4.7,4.7,7c.5,.7,.9,1.4,1.4,2.1c.8,1.3,1.7,2.5,2.5,3.8c1.6,2.3,3.1,4.6,4.9,6.9c1.2,1.7,1.2,1.7,1.2,3.7c-8.5-.5-16.7-1.3-25-3c5.3,9.1,11.7,17.1,18.5,25.1c2.1,2.6,4.2,5.1,6.3,7.7c.3,.4,.3,.4,2.1,2.6c1.4,1.8,2.9,3.5,4.3,5.3c3.2,3.9,6.4,7.8,9.6,11.6c.5,.6,.9,1.1,1.4,1.7c1.3,1.6,2.6,3.1,3.9,4.7c1.9,2.3,1.9,2.3,1.9,3.3c-7.1,.4-13.9-.8-20.9-2.1c-2-.3-4-.7-6-1c-9.8-1.8-9.8-1.8-12.1-2.9c5.9,7.2,11.8,14.4,17.9,21.4c2,2.3,4,4.7,6,7c6.1,7.2,12.3,14.1,18.8,20.9c3.1,3.3,6.2,6.7,9.2,10.1c.6,.6,1.2,1.3,1.8,1.9c1.3,1.7,1.3,1.7,1.3,3.7c-25,0-50,0-75,0c1,19.6,1,19.6,1.3,25.7c.5,9.8,.8,19.5,.7,29.3c-12.1,6.2-12.1,6.2-16,5.4c-3.5-1.6-6.9-3.3-10.4-5c-.6-.3-1.3-.7-1.9-1c-1.6-.8-3.1-1.6-4.7-2.4c0-.3,0-.3,.1-1.9c.1-2.9,.2-5.9,.3-8.9c.1-1,.1-1.9,.2-2.9c.5-12.8,.9-25.5,1.4-38.3c-25.7,0-51.3,0-77,0c3.9-5.1,7.6-9.9,11.9-14.5c1.1-1.1,2.2-2.3,3.2-3.4c.5-.5,1-1.1,1.5-1.6c12.7-13.7,24.3-28.5,35.4-43.5c-9.2,.4-18.1,2-27.2,3.7c-.4,.1-.4,.1-2.9,.6c-.9,.1-1.7,.3-2.6,.5c-2.3,.2-2.3,.2-5.3-.8c5.7-7.5,11.5-14.9,17.6-22.1c3.8-4.6,7.6-9.2,11.4-13.9c.6-.8,1.3-1.5,1.9-2.3c6.3-7.8,12.2-15.7,18.1-23.7c-.3,0-.3,0-2,.3c-3.1,.4-6.1,.8-9.2,1.2c-1,.1-2.1,.3-3.2,.4c-1,.2-2,.3-3.1,.4c-.4,.1-.4,.1-2.8,.4c-2.6,.3-5.1,.3-7.7,.3c2.8-4.2,5.6-8.4,8.6-12.5c8.4-11.9,16.5-24.2,24.4-36.5c.3-.4,.3-.4,1.7-2.6c5.9-9.2,11.6-18.4,16.9-27.9C1099,20,1099,20,1100,19Z"/>
-<path d="M998,254c.8,.2,1.6,.4,2.4,.6c47.6,12,93.1,33.4,132.6,62.4c.4,.3,.4,.3,2.5,1.8c5.5,4.2,10.6,8.9,15.7,13.6c3.2,3,6.5,5.8,9.8,8.6c-.7,.3-1.3,.7-2,1c-1.7-.6-1.7-.6-3.9-1.7c-.8-.4-1.6-.8-2.4-1.2c-.9-.5-1.8-.9-2.7-1.3c-33.3-16.3-68.2-29.4-104-38.8c-1.2-.3-2.4-.6-3.6-1c-21.3-5.4-42.7-9-64.4-12c-1.2-.2-2.5-.3-3.7-.5c-92.4-12.3-186.8,.8-275.8,33.4c-24.6,9.4-46.9,19.3-68.4,30.9c-.7,.4-1.5,.8-2.2,1.2c-.7,.4-1.3,.7-2,1.1c-2,.9-3.8,1.4-5.9,1.9c3.4-4.7,7.5-8.3,12-12c.8-.6,1.5-1.3,2.3-2c2.9-2.3,5.8-4.7,8.7-7c.6-.5,1.3-1,2-1.6c32.3-25.9,68.5-46.1,107-61.4c1.1-.4,2.1-.9,3.2-1.3C831.7,238.1,918.4,233.4,998,254Z"/>
-</g>
-<g>
-<path d="M1533,320c.3,.2,.3,.2,2,1.4c6.7,4.6,13.2,9.5,19.6,14.5c.3,.2,.3,.2,1.8,1.3c3,2.5,5.9,5,8.6,7.8c-5.2-1.6-9.9-3.7-14.8-6c-43.8-19.9-90-34-137.2-43c-1.2-.2-2.5-.5-3.8-.7c-56.9-10.7-115.5-12.7-173.2-7.3c-1.1,.1-2.2,.2-3.3,.3c-26.2,2.5-52,6.6-77.6,13.2c-.3,.1-.3,.1-2.1,.5c-1.8,.5-3.7,1-5.6,1.5c-4.5,.7-8.4,.5-12.6-1.6c-.6-.5-1.2-.9-1.8-1.4c-.3-.3-.3-.3-1.9-1.5c-.7-.5-1.4-1-2-1.6c-.7-.5-1.4-1-2.1-1.5c-1.7-1.3-3.3-2.6-5-3.9c4-4.5,9.7-6.5,15.1-9.1c.6-.2,1.2-.5,1.8-.8c39.6-18.9,82.4-30.7,126.1-35.1c.8-.1,1.6-.2,2.5-.3c93.7-9.5,188.9,19.9,265.5,73.3Z"/>
-</g>
-<g>
-<path d="M359.1,292.7c.6,.4,1.3,.9,1.9,1.3c.7,.4,1.3,.8,2,1.2c5.3,3.7,7.6,8.6,10.2,14.3c.4,.9,.8,1.7,1.2,2.6c3.8,8.3,7.6,16.8,11.2,25.2c2,4.5,4,9,5.9,13.5c.4,.9,.8,1.8,1.2,2.7c3.2,7.3,6.5,14.6,9.7,21.9c5.5,12,10.8,24.1,16.2,36.2c.2,.5,.2,.5,1.2,2.8c.4,1,.8,1.9,1.2,2.9c.9,1.8,1.7,3.6,2.5,5.5c.2,.4,.2,.4,1.2,2.7c5.1,11.5,10.2,23,15.3,34.5c18.1,40.6,18.1,40.6,26.8,60.8c4.8,11,9.7,22,14.7,32.9c1.7,3.8,3.4,7.5,5.1,11.3c3.8,8.3,7.6,16.7,11.4,25c.5,1.1,1,2.1,1.5,3.3c7.4,16.1,15.1,31.6,27.1,45c2.2,2.5,4.3,5,6.4,7.7c2.9-.3,3.9-.9,6-3c12.9-17.7,14.5-37.8,14.4-59.1c0-1.7,0-3.4,0-5.1c0-4.6,0-9.2,0-13.8c0-4.8,0-9.6,0-14.5c0-8.1,0-16.2,0-24.3c0-9.3,0-18.7,0-28c0-8.1,0-16.1,0-24.2c0-4.8,0-9.6,0-14.4c0-4.5,0-9,0-13.5c0-1.7,0-3.3,0-4.9c.1-15.8-1.4-30.1-10.6-43.4c-5.7-5.7-12.7-9.9-19.8-13.8c0-.7,0-1.3,0-2c9.5-.1,19.1-.1,28.6-.2c4.5,0,8.9,0,13.3,0c4.3-.1,8.6-.1,12.9-.1c1.6,0,3.2,0,4.9,0c2.2,0,4.5,0,6.8,0c.7,0,.7,0,4-.1c5,.6,8.3,2.1,11.7,5.7c.7,.9,1.4,1.8,2.1,2.8c3,3.7,6,7.4,9.2,10.9c3.8,4.2,7.4,8.5,11,12.9c2.9,3.6,6,7.1,9,10.6c3.8,4.4,7.6,8.8,11.3,13.3c3.5,4.4,7.2,8.5,10.9,12.7c3.2,3.5,6.1,7.2,9.1,10.8c2,2.5,4.1,4.9,6.3,7.3c3.4,3.8,6.7,7.9,9.9,11.9c1.9,2.4,3.9,4.7,5.9,6.9c3.7,4.1,7.2,8.4,10.7,12.7c5.9,7.1,11.9,14.2,18,21.2c4,4.7,8,9.4,11.8,14.1c3.6,4.4,7.3,8.7,11,13c4.2,4.8,8.3,9.6,12.5,14.5c.8,.9,1.6,1.9,2.5,2.9c2.1,2.6,4.2,5.2,6.3,7.9c.6,.8,1.2,1.6,1.9,2.4c.4,.7,.9,1.3,1.4,1.9c.1-18.6,.1-37.3,.2-55.9c0-8.6,0-17.3,0-25.9c.1-7.6,.1-15.1,.1-22.7c0-4,0-8,0-12c0-3.7,0-7.5,0-11.3c0-2,.1-4,.1-6c-.1-16.7-2.8-33.5-14.6-46.1c-6.4-5.9-13.9-10.5-21.8-14.1c.3-.7,.7-1.3,1-2c32,0,64,0,96,0c-1.2,3.7-2.1,3.8-5.4,5.6c-13.1,7.6-21,18.1-25.6,32.4c-2.7,10.9-2.3,22.2-2.3,33.3c0,2.2,0,4.3,0,6.5c0,4.6,0,9.2,0,13.7c0,7.3-.1,14.6-.1,21.8c0,16.8-.1,33.5-.1,50.2c0,15.4-.1,30.7-.1,46.1c0,7.2-.1,14.4-.1,21.6c0,4.5,0,9,0,13.5c0,2.1,0,4.2,0,6.2c0,2.9,0,5.7,0,8.5c0,.9,0,1.7,0,2.6c-.1,3.8-.1,5.7-2.3,9c-8.9,2.7-21.3,5.2-30,1c-2.5-2.1-4.6-4.5-6.8-6.9c-.6-.7-1.2-1.4-1.9-2.1c-4.2-4.6-8.2-9.4-12.1-14.3c-2.5-3.1-5.1-6.1-7.7-9.2c-3.4-3.9-6.7-7.9-9.9-11.9c-4-4.9-8.1-9.7-12.2-14.4c-3.7-4.4-7.4-8.9-11.1-13.4c-2.7-3.3-5.5-6.5-8.3-9.8c-4.3-5-8.5-10-12.7-15.2c-2.7-3.3-5.5-6.6-8.4-9.9c-4-4.7-7.9-9.4-11.8-14.3c-2.6-3.2-5.4-6.4-8.1-9.6c-4.1-4.8-8.1-9.6-12-14.5c-3.1-3.9-6.3-7.7-9.5-11.5c-2.3-2.8-4.7-5.7-7-8.5c-4-4.9-8-9.7-12-14.5c-2.4-2.8-4.6-5.6-6.9-8.4c-4.3-5.3-8.7-10.4-13-15.6c-.9-1-1.7-2-2.6-3c-.5-.5-1-1.1-1.4-1.6c-3.6-4.2-3.6-4.2-3.6-6.4c-.7,0-1.3,0-2,0c.1,20.8,.2,41.5,.3,62.3c0,9.6,.1,19.3,.1,28.9c.1,8.4,.1,16.9,.1,25.3c.1,4.4,.1,8.9,.1,13.3c0,4.2,0,8.4,.1,12.6c0,1.5,0,3.1,0,4.6c0,20.2,3.1,38.1,16.8,53.8c4.5,4.2,10.2,7.1,15.5,10.1c1.7,1,3.4,2,5,3.1c0,.7,0,1.3,0,2c-66,0-132,0-198,0c0-.7,0-1.3,0-2c1.5-1.1,3.1-2.1,4.6-3.1c6.4-4.3,9.8-9.1,12.8-16.2c2.9-17.3-4-32.6-12.9-47.1c-25.7-36.1-81.3-50.7-122.2-57.8c-14.7-2.4-29.4-3.9-44.3-4.8c-1.8-.1-3.5-.2-5.3-.3c-3.9-.3-7.8-.5-11.7-.7c-.2,.8-.4,1.6-.6,2.4c-1.1,2.9-2.2,5.1-3.9,7.7c-5.1,8.3-9.3,17.2-13.6,25.9c-.5,.9-1,1.9-1.4,2.8c-39,78.2-39,78.2-33.8,100.3c3.2,8.3,7.9,13.2,15.6,17.3c.7,.3,1.3,.7,2,1c1.5,.9,3.1,1.8,4.7,2.6c0,1,0,2,0,3c-38,0-76,0-114,0c2.2-4.3,4.3-5.8,8.2-8.3c13.1-9,23.5-20.8,32.8-33.7c.6-.9,1.3-1.8,2-2.7c2-2.7,4-5.5,6-8.3c.9-1.2,1.8-2.5,2.7-3.7C155.9,618,163,606.1,170,594c.7-1.3,1.5-2.6,2.2-3.9c2-3.3,3.9-6.7,5.8-10.1c.4-.7,.8-1.3,1.1-2c9.5-16.8,18.4-33.8,26.9-51c.3-.7,.7-1.3,1-2c-.7,.3-1.3,.7-2,1c-2.3,.4-4.5,.7-6.8,1c-1.4,.2-2.8,.4-4.2,.6c-.8,.1-1.5,.2-2.3,.3C145.9,534.2,101.9,549.3,64,576c-1,.7-2,1.4-3.1,2.2c-5.6,3.9-10.8,8.2-15.9,12.8c0-4.5,2.4-7.5,4.8-11.3c.4-.8,.9-1.6,1.4-2.4c4.5-7.2,9.7-13.5,15.5-19.8c1.3-1.5,2.6-3.1,3.9-4.7c2-2.3,3.8-4.2,6.2-6.2c2-1.8,4.1-3.5,6.1-5.4c32.8-30.7,77.1-43.9,120.7-48.6c.6,0,.6,0,3.2-.4c3.2-.2,3.2-.2,6.8,0c3.9,.1,6.7,0,10.4-1.2c3.9-4.3,5.9-9.3,8.2-14.6c.7-1.5,1.3-3,2-4.4c1.4-3,2.7-5.9,4-8.9c2.4-5.4,5-10.8,7.6-16.1c.8-1.8,1.7-3.7,2.6-5.5c2.8-5.9,5.7-11.7,8.6-17.5c4.8-9.6,9.5-19.2,14.1-28.9c3-6.2,6-12.5,9-18.7c4.5-9.3,8.9-18.6,13.4-27.8c.4-.9,.9-1.8,1.3-2.8c2.3-4.8,4.6-9.6,6.8-14.5c1.2-2.7,2.5-5.4,3.7-8.1c.6-1.3,1.2-2.6,1.7-3.9c5.5-12.4,11.7-23.1,24.7-28.4c8.4-2.3,19.7-2.6,27.4,1.8ZM323,345c-5.5,10-10.4,20-15.1,30.4c-.6,1.4-1.3,2.8-1.9,4.3c-1.3,2.9-2.7,5.9-4,8.8c-2,4.4-3.9,8.8-5.9,13.1c-6.3,13.7-12.4,27.4-18.5,41.1c-3.8,8.8-7.9,17.5-12,26.2c-1.5,3.3-3.1,6.6-4.6,9.9c-.5,1-1,2.1-1.5,3.2c-.3,.5-.3,.5-1.4,3c-.5,.9-.9,1.8-1.3,2.7c-.8,2.3-.8,2.3,.2,5.3c.7,.1,1.4,.2,2.2,.3c27.2,3.3,53.9,8.5,79.8,17.7c.9,.3,1.7,.6,2.6,.9c20.9,7.6,40.7,17.1,60.4,27.1c.7,.3,1.3,.7,2,1c-2.3-7.3-5.1-14.2-8.1-21.2c-1-2.3-2-4.6-3-7c-.5-1.1-1-2.3-1.5-3.5c-2-4.7-3.9-9.4-5.8-14.1c-3.2-7.9-6.5-15.7-9.7-23.5c-10.3-24.9-20.4-49.9-30.4-74.9c-2.2-5.5-4.4-11.1-6.6-16.7c-1.9-4.6-3.7-9.2-5.6-13.8c-.2-.6-.2-.6-1.4-3.5c-.9-2.2-1.8-4.5-2.7-6.8c-.4-1-.8-2-1.2-3c-.2-.5-.2-.5-1.1-2.8c-.9-2.2-.9-2.2-1.9-4.2c-.7,0-1.3,0-2,0Z"/>
-<path d="M1877.9,296.7c6.3,3.9,9.6,8.7,12.9,15.4c.1,.3,.1,.3,1,2.1c4.1,8.5,7.3,17.3,10.6,26.2c.6,1.7,1.3,3.5,1.9,5.3c1,2.6,2,5.3,3,7.9c2.6,7.2,5.3,14.3,8.1,21.5c.2,.5,.2,.5,1.2,3.1c3.7,9.6,7.5,19.2,11.2,28.8c1.2,3.1,2.4,6.1,3.6,9.1c49,126,49,126,76.5,169.1c1.3,2,2.5,4.1,3.7,6.1c9.1,15.1,18.8,29.4,30,43c1.3,1.6,2.5,3.1,3.8,4.7c11.6,14.6,25.7,28.5,43.6,35c.8,.3,1.6,.6,2.5,.9c12.5,4.2,25.3,4.3,37.2-1.5c2.8-1.4,5.6-2.9,8.3-4.4c.7-.3,1.3-.7,2-1c-4.4,13.5-17.9,22.4-29.7,28.7c-23,11.2-51.2,11.6-75.2,3.4c-19.4-7-35.2-18-50.1-32.1c-.7-.6-1.3-1.2-2-1.8c-36.2-34.5-58-87.7-77-133.2c-49-6.1-108.8,1.3-148.9,32.2c-13.9,11.8-22.7,33.5-24.9,51.4c-.6,8.6,1.9,15.4,6.8,22.4c5.4,6.1,13.1,9.9,20,14c-.3,.7-.7,1.3-1,2c-30,0-60,0-90,0c1.8-3.7,2.8-5,5.8-7.5c.7-.6,1.3-1.1,2-1.7c1.6-1.3,3.1-2.5,4.7-3.7c22.4-18.9,34.5-55,45.5-81.1c.9-2,1.7-4.1,2.6-6.1c5.2-12.3,10.4-24.6,15.5-36.9c4.2-10,8.5-20.1,12.7-30.1c5.2-12.1,10.3-24.3,15.5-36.5c.3-.8,.6-1.6,1-2.4c4.4-10.5,8.8-21,13.1-31.4c3.1-7.5,6.3-14.9,9.5-22.3c4-9.4,8-18.9,11.9-28.4c4.3-10.4,8.7-20.9,13.1-31.3c.7-1.6,1.3-3.1,2-4.6c12.5-29.5,12.5-29.5,28.9-36.1c8.6-2.3,19.1-2.1,27.1,1.8ZM1841,357c-3.1,3.4-5.1,6.9-7.1,11c-.2,.5-.2,.5-1.7,3.5c-.6,1.2-1.2,2.5-1.8,3.8c-.6,1.3-1.2,2.6-1.8,3.9c-5.4,11.1-10.4,22.4-15.3,33.8c-1.3,2.9-2.5,5.8-3.8,8.6c-13.9,31.4-27.4,62.9-40,94.8c-1,2.3-1.9,4.5-2.8,6.7c-.4,.9-.8,1.8-1.2,2.7c-.3,.8-.6,1.5-1,2.3c-.5,1.9-.5,1.9,.5,4.9c.6-.3,1.3-.5,1.9-.8c42.3-17.7,83.7-23.1,129.1-24.2c-.4-1-.7-1.9-1.1-2.9c-3.7-9.9-7.3-19.7-10.9-29.6c-.3-.8-.6-1.5-.8-2.3c-12.7-35.2-24.8-70.6-36.5-106.1c-.3-1.1-.7-2.2-1.1-3.3c-.3-.9-.6-1.8-.9-2.7c-.7-2.1-.7-2.1-1.7-4.1c-.7,0-1.3,0-2,0Z"/>
-<path d="M980.1,381.7c8.8,6.2,12.3,15.9,16.6,25.5c1.3,2.9,2.7,5.8,4,8.7c8.2,17.6,16.3,35.4,24.3,53.1c.3,.6,.6,1.3,.9,1.9c6.6,14.7,13.2,29.5,19.5,44.3c4.2,9.6,8.5,19.2,12.9,28.7c3.3,7.2,6.5,14.5,9.7,21.8c30,69.1,30,69.1,47.3,85.5c1.7,1.8,1.7,1.8,1.7,3.8c-33.3,0-66.7,0-100,0c1.2-3.6,2.1-3.9,5.3-5.8c5.8-3.7,9.4-7.5,11.7-14.2c1.5-8.2-.3-14.7-3.4-22.1c-.2-.5-.2-.5-1.1-2.7c-4.1-10-8.8-19.8-13.4-29.6c-1.3-2.7-2.5-5.4-3.8-8.2c-.8-1.6-1.6-3.3-2.4-5c-.3-.7-.7-1.5-1.1-2.3c-.3-.6-.6-1.3-.9-2c-1.1-2.6-2-5.4-2.9-8.1c-37.7,0-75.3,0-113,0c-.3,1-.3,1-2,6c-.5,1.3-1,2.5-1.6,3.8c-.3,.7-.6,1.4-.9,2.1c-.3,.7-.7,1.4-1,2.1c-.7,1.6-1.4,3.2-2.1,4.8c-1.1,2.5-2.1,4.9-3.2,7.4c-3.9,8.7-7.6,17.5-10.7,26.5c-.2,.8-.5,1.5-.7,2.2c-2.8,8.5-3.5,17,0,25.4c4.7,8.2,14,13.4,22.2,17.7c0,.7,0,1.3,0,2c-28.7,0-57.3,0-86,0c-.3-.7-.7-1.3-1-2c.6-.5,1.3-1,1.9-1.5c5.8-4.4,10.6-8.8,15.1-14.5c.4-.5,.4-.5,2.4-3c20.4-26,32.7-58.6,45.8-88.7c4.8-11,9.7-22.1,14.7-33.1c5.4-12.2,10.8-24.4,16-36.6c3.3-7.9,6.8-15.6,10.4-23.4c2.7-5.8,5.2-11.7,7.7-17.6c4.3-10.5,8.9-21,13.8-31.3c.5-1.1,1-2.2,1.5-3.4c4.5-9.5,9.7-16.1,19.7-19.9c7.8-2.5,18.8-2.3,26.1,1.7ZM946,429c-5.8,12-11.2,24.2-16.5,36.5c-1.1,2.5-2.1,5-3.2,7.5c-6.9,15.9-13.8,31.9-20.2,48.1c-.2,.3-.2,.3-.8,1.9c-.8,1.8-1.5,3.7-2.2,5.5c-.4,1-.8,2-1.2,3.1c-.9,2.4-.9,2.4-.9,4.4c31.3,0,62.7,0,94,0c-.9-4.6-2.3-8.3-4.2-12.4c-.8-1.7-1.5-3.3-2.2-4.9c-.2-.4-.2-.4-1.3-2.7c-2.5-5.7-5-11.5-7.5-17.2c-.5-1.3-1.1-2.6-1.7-3.9c-1.1-2.7-2.2-5.3-3.4-7.9c-1.7-3.9-3.4-7.9-5.1-11.8c-.1-.3-.1-.3-.8-1.9c-1.4-3.2-2.7-6.3-4.1-9.5c-2.6-5.9-5.1-11.8-7.6-17.8c-.2-.5-.2-.5-1.4-3.2c-.8-2-1.6-4-2.5-6.1c-.1-.4-.1-.4-1.1-2.6c-.3-.8-.6-1.6-.9-2.4c-1.2-1.7-1.2-1.7-3.3-2.5c-.6,0-1.3-.1-1.9-.2Z"/>
-<path d="M1115,382c9.6-.1,19.1-.1,28.7-.2c4.4,0,8.9,0,13.3,0c4.3-.1,8.6-.1,12.9-.1c1.6,0,3.2,0,4.9,0c2.3,0,4.5,0,6.8,0c1.3,0,2.6-.1,4-.1c6.5,.7,10,4.7,14.2,9.4c.5,.6,1,1.2,1.5,1.7c4,4.5,7.8,9,11.6,13.7c2.1,2.6,4.3,5.1,6.6,7.6c3,3.3,5.9,6.7,8.8,10.2c7.2,8.9,14.8,17.6,22.5,26.1c3.6,3.9,6.9,8,10.2,12.2c2.8,3.5,5.8,6.7,8.8,10.1c2.1,2.3,4,4.6,5.8,7.1c2.2,2.8,4.4,5.3,6.9,7.8c3.2,3.1,5.9,6.5,8.6,10.1c2.7,3.4,5.7,6.6,8.6,9.8c2.3,2.6,4.6,5.3,6.8,8.1c2.9,3.6,5.9,7.1,9.1,10.6c3.6,4,7,8.1,10.4,12.4c2.8,3.4,5.7,6.7,8.7,9.9c2.3,2.6,4.5,5.3,6.7,8c3.8,4.8,7.9,9.3,12.1,13.7c3.5,3.7,3.5,3.7,3.5,5.9c.7,0,1.3,0,2,0c-.1-18-.2-36.1-.3-54.1c0-8.4-.1-16.7-.1-25.1c-.1-7.3-.1-14.6-.1-21.9c-.1-3.9-.1-7.7-.1-11.6c0-3.6,0-7.3-.1-10.9c0-2,0-3.9,0-5.9c-.1-17.1-2.3-34.8-14.4-47.8c-6.6-6.3-13.9-10.5-21.9-14.7c.3-.7,.7-1.3,1-2c31.3,0,62.7,0,94,0c0,1,0,2,0,3c-.5,.3-1.1,.5-1.6,.8c-13.5,6.9-21.4,17-27.3,30.7c-3.8,12.1-3.4,24.4-3.4,36.9c0,2.2,0,4.3,0,6.5c0,4.6,0,9.2,0,13.8c0,7.3,0,14.6,0,21.9c-.1,20.8-.1,41.5-.1,62.3c0,11.4,0,22.9,0,34.4c-.1,7.2-.1,14.5,0,21.8c0,4.5-.1,9-.1,13.5c0,2.1,0,4.2,0,6.3c0,2.8,0,5.7,0,8.5c0,.8,0,1.7,0,2.5c0,5.6,0,5.6-2.4,8.1c-2.3,1.1-4.1,1.5-6.7,1.8c-.4,0-.4,0-2.6,.3c-.5,0-.5,0-2.7,.2c-.9,.1-1.8,.2-2.7,.3c-8.6,.8-8.6,.8-12.4-1.6c-2.4-2.2-4.6-4.5-6.7-6.9c-.4-.4-.4-.4-1.9-2.1c-4.2-4.6-8.2-9.3-12.1-14.2c-2.7-3.3-5.4-6.4-8.1-9.6c-.5-.6-1-1.2-1.5-1.8c-1.1-1.2-2.1-2.4-3.2-3.6c-2.5-2.9-5-5.9-7.5-8.8c-3-3.5-6-7-9-10.5c-17.1-20-17.1-20-24.4-28.9c-6.5-8-13.2-15.7-19.9-23.4c-5.6-6.4-11-12.8-16.3-19.3c-2.8-3.4-5.7-6.7-8.6-10c-5.3-6.1-10.5-12.3-15.6-18.6c-3.8-4.6-7.6-9.2-11.5-13.7c-5.8-6.7-11.4-13.5-16.9-20.4c-4.5-5.5-9.1-10.9-14-16.1c-1.8-2.1-1.8-2.1-3.8-5.1c-.1,20.7-.1,41.5-.2,62.2c0,9.6,0,19.3,0,28.9c-.1,8.4-.1,16.8-.1,25.2c0,4.4,0,8.9,0,13.3c0,4.2,0,8.4,0,12.6c0,1.5,0,3-.1,4.6c-.1,12.8,.8,26,7.1,37.6c.3,.6,.7,1.3,1.1,2c5.6,10.3,12.7,16,22.6,22c.7,.4,1.4,.9,2.2,1.3c.6,.4,1.3,.8,2,1.2c.4,.4,.9,.7,1.4,1.1c0,.7,0,1.3,0,2c-29,0-58,0-87,0c1.7-3.5,2.5-4.7,5.2-7.1c11.9-11.7,16.6-27.9,17.1-44.4c0-.6,0-.6,.1-3.7c.1-1.4,.1-2.7,.2-4.1c0-.7,0-1.4,0-2.1c.5-16,.6-32,.6-48c0-2.4,0-4.8,0-7.1c0-8.3,0-16.6,0-24.9c0-7.7,0-15.3,0-23c0-6.6,0-13.3,0-19.9c0-4,0-7.9,0-11.9c.1-3.7,.1-7.4,0-11c0-2,.1-4,.1-6c-.1-17.3-1.5-33.9-14.3-46.8c-2.9-2.3-5.8-4.2-9-6c-.8-.5-1.7-1-2.6-1.5c-2.1-1.2-4.2-2.3-6.4-3.5c.3-.7,.7-1.3,1-2Z"/>
-<path d="M1426,382c19.5-.1,39.1-.1,58.6-.2c9.1,0,18.1,0,27.2,0c7.9-.1,15.9-.1,23.8-.1c4.2,0,8.3,0,12.5,0c45.7-.2,89.6,4.7,123.6,37.9c26.1,27.3,35.2,65.9,34.5,102.7c-1.3,37.8-14.9,73.2-42.2,99.7c-27.9,25.2-64,33.2-100.5,33.1c-1.5,0-3,0-4.6,0c-4,0-8.1,0-12.2,0c-4.3,0-8.6,0-12.9,0c-8.1,0-16.2,0-24.3,0c-9.2,0-18.4,0-27.6,0c-19-.1-37.9-.1-56.9-.1c-.3-.7-.7-1.3-1-2c.3-.2,.3-.2,1.9-1.1c12.7-7.4,21-14.3,25.6-28.7c1.3-5.4,1.6-10.7,1.6-16.2c0-.8,0-1.6,0-2.4c0-2.6,0-5.3,0-7.9c0-1.9,.1-3.8,.1-5.7c0-5.1,0-10.3,0-15.4c0-3.2,0-6.4,0-9.7c0-11.2,0-22.4,0-33.6c0-10.5,0-20.9,0-31.4c0-9,0-17.9,0-26.9c0-5.4,0-10.7,0-16.1c.1-5,.1-10.1,0-15.1c0-1.9,0-3.7,.1-5.6c0-14.9,0-29.6-10.3-41.6c-5.1-4.7-10.7-7.8-17-10.6c0-1,0-2,0-3Zm84.8,18c-1.2,.3-2.5,.7-3.8,1c-.1,28.7-.1,57.4-.2,86.1c0,3.4,0,6.7,0,10.1c0,.7,0,1.4,0,2.1c0,10.9,0,21.8,0,32.7c-.1,11.2-.1,22.4-.1,33.6c0,6.3,0,12.6,0,18.9c0,5.9,0,11.9,0,17.8c0,2.1,0,4.3-.1,6.5c0,3,0,5.9,0,8.9c0,.9,0,1.7,0,2.6c0,5,.6,8.4,3.4,12.7c12.8,10.2,39.6,7.1,54.7,5.8c16.9-2.1,36.2-9.8,47.4-23.3c.6-.8,1.2-1.6,1.9-2.5c.8-.7,1.5-1.5,2.3-2.2c16.6-17,24.1-39,28.7-61.8c.1-.6,.1-.6,.8-3.6c6-35.8,.2-76.9-20.5-107.2c-3.4-4.7-7.2-9-11.3-13.2c-.5-.5-1-1.1-1.5-1.6c-4.2-4.4-8.6-7.8-13.8-11c-.8-.4-1.6-.9-2.4-1.4c-14.3-8.4-30.4-12.3-46.9-12.3c-1,0-2,0-3,0c-2,0-4,0-6,0c-3.1,.1-6.2,0-9.2,0c-2,0-4,0-6,0c-.4,0-.4,0-2.7,0c-.9,0-1.7,0-2.6,0c-.4,0-.4,0-2.3,0c-2.4,.3-4.5,.7-6.8,1.3Z"/>
-</g>
-        </g>
-        <clipPath id="clipL" clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width="1090" height="760"/></clipPath>
-        <clipPath id="clipR" clipPathUnits="userSpaceOnUse"><rect x="1090" y="0" width="1200" height="760"/></clipPath>
-      </defs>
-      <g class="wm wm-wide" filter="url(#wmShadow)"><use href="#anLogo" transform="translate(244.4 413.1) scale(0.5372)"/></g>
-      <g class="wm wm-mid" filter="url(#wmShadow)"><use href="#anLogo" transform="translate(500.9 525.7) scale(0.3653)"/></g>
-      <g class="wm wm-narrow" filter="url(#wmShadow)">
-        <g transform="translate(683.2 645.4) scale(0.175)"><use href="#anLogo" clip-path="url(#clipL)"/></g>
-        <g transform="translate(693.2 645.4) scale(0.175)"><use href="#anLogo" clip-path="url(#clipR)"/></g>
-      </g>
-    </svg>
-    <img src="img/frente-arboles.webp" alt="" aria-hidden="true" class="hero-photo hero-front">
+    <img src="img/ananda-logo-crema.svg" alt="" aria-hidden="true" class="hero-logo" width="2114" height="705">
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-bottom">
       <div>
@@ -552,17 +515,13 @@ dialog.gd::backdrop{background:transparent}
     <p class="eyebrow">Para los más chicos</p>
     <h2>Ayudá a <em>Aleja</em> a volver a casa.</h2>
     <p class="lead">Aleja, la comadreja overa de Ananda, salió a pasear por el bosque y se perdió. Guiala por el laberinto hasta su casita.</p>
-    <div class="game-wrap">
-      <figure class="game-hero">
-        <img src="img/aleja.jpg" alt="Aleja, una comadreja overa, tomando un café caliente en su taza con un pino" loading="lazy" width="1200" height="800">
-        <figcaption>“Después de tanto caminar, nada mejor que un cafecito en casa.” — Aleja</figcaption>
-      </figure>
+    <div class="game-wrap" style="margin-top:32px">
       <div class="game">
         <div class="game-top">
           <div class="levels" role="group" aria-label="Dificultad">
             <button type="button" data-n="6" aria-pressed="true">Fácil</button>
             <button type="button" data-n="9" aria-pressed="false">Medio</button>
-            <button type="button" data-n="13" aria-pressed="false">Difícil</button>
+            <button type="button" data-n="12" aria-pressed="false">Difícil</button>
           </div>
           <span class="game-steps" id="game-steps" aria-live="polite">Pasos: 0</span>
         </div>
@@ -1047,17 +1006,19 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
 (function(){
   const cv = $("#maze"), ctx = cv.getContext("2d");
   const head = new Image(); head.src = "img/aleja-cabeza.png";
-  let N = 6, cells, pos, steps, trail, facing = 1, won = false;
+  let R = 6, C = 6, cells, pos, steps, trail, facing = 1, won = false, rows = 6;
 
   function build(){
-    // laberinto perfecto con "recursive backtracker"
-    cells = Array.from({ length: N * N }, () => ({ t: 1, r: 1, b: 1, l: 1, v: 0 }));
+    // filas según el nivel; columnas según la forma del tablero (más ancho en compu)
+    const r = cv.getBoundingClientRect(), ratio = r.height ? r.width / r.height : 1;
+    R = rows; C = Math.max(rows, Math.round(rows * ratio));
+    cells = Array.from({ length: R * C }, () => ({ t: 1, r: 1, b: 1, l: 1, v: 0 }));
     const st = [0]; cells[0].v = 1;
     while (st.length){
-      const c = st[st.length - 1], x = c % N, y = (c / N) | 0, nb = [];
-      if (y > 0 && !cells[c - N].v) nb.push([c - N, "t", "b"]);
-      if (x < N - 1 && !cells[c + 1].v) nb.push([c + 1, "r", "l"]);
-      if (y < N - 1 && !cells[c + N].v) nb.push([c + N, "b", "t"]);
+      const c = st[st.length - 1], x = c % C, y = (c / C) | 0, nb = [];
+      if (y > 0 && !cells[c - C].v) nb.push([c - C, "t", "b"]);
+      if (x < C - 1 && !cells[c + 1].v) nb.push([c + 1, "r", "l"]);
+      if (y < R - 1 && !cells[c + C].v) nb.push([c + C, "b", "t"]);
       if (x > 0 && !cells[c - 1].v) nb.push([c - 1, "l", "r"]);
       if (!nb.length){ st.pop(); continue; }
       const [n, w1, w2] = nb[(Math.random() * nb.length) | 0];
@@ -1068,14 +1029,16 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
     draw();
   }
 
+  let lastRatio = 0;
   function size(){
     const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
     cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
-    draw();
+    const ratio = Math.round(r.width / r.height * 10) / 10;
+    if (lastRatio && ratio !== lastRatio && steps === 0) { lastRatio = ratio; build(); return; }
+    lastRatio = ratio; draw();
   }
 
   function house(x, y, s){
-    // casita con techo marrón y pérgola naranja
     ctx.save(); ctx.translate(x, y);
     ctx.fillStyle = "#EAD9C3"; ctx.fillRect(-s * .32, -s * .05, s * .64, s * .38);
     ctx.fillStyle = "#4A2E22"; ctx.beginPath(); ctx.moveTo(-s * .42, -s * .02); ctx.lineTo(0, -s * .38); ctx.lineTo(s * .42, -s * .02); ctx.closePath(); ctx.fill();
@@ -1084,44 +1047,46 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
     ctx.restore();
   }
 
+  function geo(){
+    const W = cv.width, H = cv.height, m = Math.min(W, H) * .04;
+    const cs = Math.min((W - m * 2) / C, (H - m * 2) / R);
+    return { W, H, cs, ox: (W - cs * C) / 2, oy: (H - cs * R) / 2 };
+  }
+
   function draw(){
     if (!cells) return;
-    const W = cv.width, pad = W * .04, cs = (W - pad * 2) / N, lw = Math.max(2, cs * .12);
-    ctx.clearRect(0, 0, W, W);
-    ctx.fillStyle = "#F7EEDF"; ctx.fillRect(0, 0, W, W);
-    // camino recorrido
+    const { W, H, cs, ox, oy } = geo(), lw = Math.max(2, cs * .12), last = R * C - 1;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#F7EEDF"; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = "rgba(217,105,46,.22)";
-    trail.forEach(c => { const x = c % N, y = (c / N) | 0; ctx.beginPath(); ctx.arc(pad + (x + .5) * cs, pad + (y + .5) * cs, cs * .13, 0, 7); ctx.fill(); });
-    // casa
-    house(pad + (N - .5) * cs, pad + (N - .5) * cs, cs * .95);
-    // paredes
+    trail.forEach(c => { ctx.beginPath(); ctx.arc(ox + (c % C + .5) * cs, oy + (((c / C) | 0) + .5) * cs, cs * .13, 0, 7); ctx.fill(); });
+    house(ox + (C - .5) * cs, oy + (R - .5) * cs, cs * .95);
     ctx.strokeStyle = "#4A2E22"; ctx.lineWidth = lw; ctx.lineCap = "round";
     ctx.beginPath();
     cells.forEach((c, i) => {
-      const x = pad + (i % N) * cs, y = pad + ((i / N) | 0) * cs;
+      const x = ox + (i % C) * cs, y = oy + ((i / C) | 0) * cs;
       if (c.t){ ctx.moveTo(x, y); ctx.lineTo(x + cs, y); }
       if (c.l && i !== 0){ ctx.moveTo(x, y); ctx.lineTo(x, y + cs); }
-      if (c.r && i !== N * N - 1){ ctx.moveTo(x + cs, y); ctx.lineTo(x + cs, y + cs); }
+      if (c.r && i !== last){ ctx.moveTo(x + cs, y); ctx.lineTo(x + cs, y + cs); }
       if (c.b){ ctx.moveTo(x, y + cs); ctx.lineTo(x + cs, y + cs); }
     });
     ctx.stroke();
-    // Aleja
-    const px = pad + (pos % N + .5) * cs, py = pad + (((pos / N) | 0) + .5) * cs;
+    const px = ox + (pos % C + .5) * cs, py = oy + (((pos / C) | 0) + .5) * cs;
     if (head.complete && head.naturalWidth){
       const w = cs * .92, hh = w * head.naturalHeight / head.naturalWidth;
       ctx.save(); ctx.translate(px, py); ctx.scale(facing, 1); ctx.drawImage(head, -w / 2, -hh / 2, w, hh); ctx.restore();
     } else { ctx.fillStyle = "#6B4130"; ctx.beginPath(); ctx.arc(px, py, cs * .3, 0, 7); ctx.fill(); }
   }
 
-  const DIRS = { up: ["t", -N], down: ["b", N], left: ["l", -1], right: ["r", 1] };
+  const DIRS = { up: ["t"], down: ["b"], left: ["l"], right: ["r"] };
   function move(d){
     if (won || !cells) return;
     const [wall] = DIRS[d]; if (cells[pos][wall]) return;
-    pos += d === "up" ? -N : d === "down" ? N : d === "left" ? -1 : 1;
+    pos += d === "up" ? -C : d === "down" ? C : d === "left" ? -1 : 1;
     if (d === "left") facing = -1; if (d === "right") facing = 1;
     steps++; trail.add(pos); $("#game-steps").textContent = "Pasos: " + steps;
     draw();
-    if (pos === N * N - 1){
+    if (pos === R * C - 1){
       won = true;
       $("#maze-win-txt").textContent = `Llegaste en ${steps} pasos. ¡Accio café calentito!`;
       setTimeout(() => { $("#maze-win").hidden = false; burst(120); }, 250);
@@ -1141,7 +1106,7 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
   let sx = 0, sy = 0;
   cv.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener("pointermove", e => {
-    const dx = e.clientX - sx, dy = e.clientY - sy, th = cv.getBoundingClientRect().width / N * .6;
+    const dx = e.clientX - sx, dy = e.clientY - sy, th = geo().cs / Math.min(devicePixelRatio || 1, 2) * .6;
     if (Math.abs(dx) < th && Math.abs(dy) < th) return;
     move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"));
     sx = e.clientX; sy = e.clientY;
@@ -1150,12 +1115,12 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
   document.querySelectorAll(".pad button").forEach(b => b.addEventListener("click", () => move(b.dataset.d)));
   document.querySelectorAll(".levels button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".levels button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    N = +b.dataset.n; build();
+    rows = +b.dataset.n; build();
   }));
   $("#maze-again").onclick = build;
   head.onload = draw;
   addEventListener("resize", size);
-  build(); size();
+  size(); build();
 })();
 
 // Init
