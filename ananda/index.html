@@ -315,7 +315,16 @@ dialog.gd::backdrop{background:transparent}
 #juego{background:var(--paper)}
 
 
-.game{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(14px,3vw,24px)}
+.game-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.game-run{width:clamp(200px,24vw,310px);height:auto;flex:none;margin:0 130px -6px 0}
+@media(max-width:759px){.game-head{flex-direction:column-reverse;align-items:flex-start;gap:6px}.game-run{width:190px;margin:0 0 0 -6px}}
+.game-wrap{margin-top:34px}
+.game{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(14px,3vw,24px)}
+.deco{position:absolute;pointer-events:none;height:auto;z-index:1}
+.deco-pino{width:72px;right:26px;top:-108px}
+.deco-pino2{width:50px;right:86px;top:-73px}
+.deco-tronco{width:clamp(130px,16vw,210px);left:clamp(-14px,-1vw,-6px);bottom:clamp(-30px,-2.4vw,-18px)}
+@media(max-width:759px){.deco{display:none}}
 .game-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .levels{display:inline-flex;background:var(--cream);border-radius:99px;padding:4px}
 .levels button{border:0;background:none;min-height:38px;padding:0 14px;border-radius:99px;font:600 14px var(--body);color:var(--ink-soft);cursor:pointer}
@@ -323,13 +332,13 @@ dialog.gd::backdrop{background:transparent}
 .game-steps{font:600 14px var(--body);color:var(--ink-soft)}
 .maze-box{position:relative;width:100%;aspect-ratio:1}
 @media(min-width:760px){.maze-box{aspect-ratio:2/1}}
-#maze{width:100%;height:100%;display:block;border-radius:14px;touch-action:none;background:#F7EEDF;outline:none}
+#maze{width:100%;height:100%;display:block;border-radius:14px;touch-action:none;background:#EEF0D6;outline:none}
 #maze:focus-visible{box-shadow:0 0 0 3px var(--terra)}
 .maze-win{position:absolute;inset:0;border-radius:14px;background:rgba(74,46,34,.86);color:#fff;display:grid;place-items:center;text-align:center;padding:20px}
 .maze-win[hidden]{display:none}
 .maze-win h3{font:400 clamp(28px,5vw,38px)/1.1 var(--display);margin:8px 0}
 .maze-win p{opacity:.85;margin-bottom:16px}
-.maze-win img{width:96px;height:auto;margin:0 auto}
+.maze-win img{width:min(200px,40%);height:auto;margin:0 auto 4px}
 .pad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px);gap:8px;justify-content:center;margin-top:16px}
 .pad button{border:0;border-radius:16px;background:var(--cream);color:var(--wood);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
 .pad button:active{background:var(--stone)}
@@ -512,11 +521,19 @@ dialog.gd::backdrop{background:transparent}
 <!-- ========== JUEGO ========== -->
 <section id="juego">
   <div class="wrap">
-    <p class="eyebrow">Para los más chicos</p>
-    <h2>Ayudá a <em>Aleja</em> a volver a casa.</h2>
-    <p class="lead">Aleja, la comadreja overa de Ananda, salió a pasear por el bosque y se perdió. Guiala por el laberinto hasta su casita.</p>
-    <div class="game-wrap" style="margin-top:32px">
+    <div class="game-head">
+      <div>
+        <p class="eyebrow">Para los más chicos</p>
+        <h2>Ayudá a <em>Aleja</em> a volver a casa.</h2>
+        <p class="lead">Aleja, la comadreja overa de Ananda, salió a pasear por el bosque y se perdió. Guiala por el laberinto hasta su casita.</p>
+      </div>
+      <img class="game-run" src="img/aleja-corre-full.webp" alt="Aleja, la comadreja overa, corriendo" width="720" height="332" loading="lazy">
+    </div>
+    <div class="game-wrap">
       <div class="game">
+        <img class="deco deco-pino" src="img/pino.webp" alt="" aria-hidden="true" loading="lazy">
+        <img class="deco deco-pino2" src="img/pino.webp" alt="" aria-hidden="true" loading="lazy">
+        <img class="deco deco-tronco" src="img/tronco.webp" alt="" aria-hidden="true" loading="lazy">
         <div class="game-top">
           <div class="levels" role="group" aria-label="Dificultad">
             <button type="button" data-n="6" aria-pressed="true">Fácil</button>
@@ -529,7 +546,7 @@ dialog.gd::backdrop{background:transparent}
           <canvas id="maze" tabindex="0" aria-label="Laberinto. Usá las flechas para mover a Aleja hasta su casa."></canvas>
           <div class="maze-win" id="maze-win" hidden>
             <div>
-              <img src="img/aleja-cabeza.png" alt="">
+              <img src="img/casa.webp" alt="" class="win-casa">
               <h3>¡Aleja llegó a casa!</h3>
               <p id="maze-win-txt">Lo lograste.</p>
               <button type="button" class="btn btn-terra" id="maze-again">Jugar otro laberinto</button>
@@ -1005,7 +1022,10 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
    ========================================================= */
 (function(){
   const cv = $("#maze"), ctx = cv.getContext("2d");
-  const head = new Image(); head.src = "img/aleja-cabeza.png";
+  const img = src => { const i = new Image(); i.src = src; i.onload = () => draw(); return i; };
+  const SP = { aleja: img("img/aleja-corre.webp"), casa: img("img/casa.webp"), pino: img("img/pino.webp") };
+  const ok = i => i.complete && i.naturalWidth;
+  let pines = [], tufts = [];
   let R = 6, C = 6, cells, pos, steps, trail, facing = 1, won = false, rows = 6;
 
   function build(){
@@ -1024,6 +1044,15 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
       const [n, w1, w2] = nb[(Math.random() * nb.length) | 0];
       cells[c][w1] = 0; cells[n][w2] = 0; cells[n].v = 1; st.push(n);
     }
+    // pinos sobre postes con pared hacia arriba (decoran sin tapar caminos)
+    const cand = [];
+    for (let vy = 1; vy < R; vy++) for (let vx = 1; vx < C; vx++){
+      const up = cells[(vy - 1) * C + vx - 1].r, deg = up + cells[vy * C + vx - 1].r + cells[vy * C + vx - 1].t + cells[vy * C + vx].t;
+      if (up && deg >= 2 && !(vx >= C - 2 && vy >= R - 2)) cand.push([vx, vy]);
+    }
+    cand.sort(() => Math.random() - .5);
+    pines = cand.slice(0, Math.max(2, Math.round(R * C / 9)));
+    tufts = Array.from({ length: Math.round(R * C * .5) }, () => [Math.random(), Math.random(), .6 + Math.random() * .6]);
     pos = 0; steps = 0; trail = new Set([0]); facing = 1; won = false;
     $("#maze-win").hidden = true; $("#game-steps").textContent = "Pasos: 0";
     draw();
@@ -1038,15 +1067,6 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
     lastRatio = ratio; draw();
   }
 
-  function house(x, y, s){
-    ctx.save(); ctx.translate(x, y);
-    ctx.fillStyle = "#EAD9C3"; ctx.fillRect(-s * .32, -s * .05, s * .64, s * .38);
-    ctx.fillStyle = "#4A2E22"; ctx.beginPath(); ctx.moveTo(-s * .42, -s * .02); ctx.lineTo(0, -s * .38); ctx.lineTo(s * .42, -s * .02); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#D9692E"; ctx.fillRect(-s * .08, s * .1, s * .16, s * .23);
-    ctx.fillStyle = "#F2A47A"; ctx.fillRect(-s * .26, s * .03, s * .12, s * .1); ctx.fillRect(s * .14, s * .03, s * .12, s * .1);
-    ctx.restore();
-  }
-
   function geo(){
     const W = cv.width, H = cv.height, m = Math.min(W, H) * .04;
     const cs = Math.min((W - m * 2) / C, (H - m * 2) / R);
@@ -1055,26 +1075,50 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
 
   function draw(){
     if (!cells) return;
-    const { W, H, cs, ox, oy } = geo(), lw = Math.max(2, cs * .12), last = R * C - 1;
+    const { W, H, cs, ox, oy } = geo(), lw = Math.max(4, cs * .2), last = R * C - 1;
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#F7EEDF"; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = "rgba(217,105,46,.22)";
-    trail.forEach(c => { ctx.beginPath(); ctx.arc(ox + (c % C + .5) * cs, oy + (((c / C) | 0) + .5) * cs, cs * .13, 0, 7); ctx.fill(); });
-    house(ox + (C - .5) * cs, oy + (R - .5) * cs, cs * .95);
-    ctx.strokeStyle = "#4A2E22"; ctx.lineWidth = lw; ctx.lineCap = "round";
+    ctx.fillStyle = "#EEF0D6"; ctx.fillRect(0, 0, W, H);
+    // piso de tierra clarita con pastito
+    ctx.fillStyle = "#F6EBD5"; ctx.fillRect(ox, oy, cs * C, cs * R);
+    ctx.strokeStyle = "rgba(128,148,60,.35)"; ctx.lineWidth = Math.max(1, cs * .025); ctx.lineCap = "round";
     ctx.beginPath();
+    tufts.forEach(([u, v, k]) => { const x = ox + u * cs * C, y = oy + v * cs * R, t = cs * .09 * k;
+      ctx.moveTo(x - t, y); ctx.lineTo(x - t * 1.4, y - t * 1.6); ctx.moveTo(x, y); ctx.lineTo(x, y - t * 2); ctx.moveTo(x + t, y); ctx.lineTo(x + t * 1.4, y - t * 1.6); });
+    ctx.stroke();
+    // huellitas
+    ctx.fillStyle = "rgba(107,65,48,.28)";
+    trail.forEach(c => { if (c === pos) return; const x = ox + (c % C + .5) * cs, y = oy + (((c / C) | 0) + .5) * cs, r = cs * .055;
+      ctx.beginPath(); ctx.arc(x - r * 1.3, y + r * .6, r, 0, 7); ctx.arc(x + r * 1.3, y - r * .6, r, 0, 7); ctx.fill(); });
+    // paredes de tronco
+    const walls = new Path2D();
     cells.forEach((c, i) => {
       const x = ox + (i % C) * cs, y = oy + ((i / C) | 0) * cs;
-      if (c.t){ ctx.moveTo(x, y); ctx.lineTo(x + cs, y); }
-      if (c.l && i !== 0){ ctx.moveTo(x, y); ctx.lineTo(x, y + cs); }
-      if (c.r && i !== last){ ctx.moveTo(x + cs, y); ctx.lineTo(x + cs, y + cs); }
-      if (c.b){ ctx.moveTo(x, y + cs); ctx.lineTo(x + cs, y + cs); }
+      if (c.t){ walls.moveTo(x, y); walls.lineTo(x + cs, y); }
+      if (c.l && i !== 0){ walls.moveTo(x, y); walls.lineTo(x, y + cs); }
+      if (c.r && i !== last){ walls.moveTo(x + cs, y); walls.lineTo(x + cs, y + cs); }
+      if (c.b){ walls.moveTo(x, y + cs); walls.lineTo(x + cs, y + cs); }
     });
-    ctx.stroke();
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(60,36,20,.18)"; ctx.lineWidth = lw * 1.15; ctx.save(); ctx.translate(0, lw * .22); ctx.stroke(walls); ctx.restore();
+    ctx.strokeStyle = "#5B3317"; ctx.lineWidth = lw; ctx.stroke(walls);
+    ctx.strokeStyle = "#A2652F"; ctx.lineWidth = lw * .66; ctx.stroke(walls);
+    ctx.strokeStyle = "rgba(222,166,104,.75)"; ctx.lineWidth = lw * .18; ctx.save(); ctx.translate(-lw * .08, -lw * .1); ctx.stroke(walls); ctx.restore();
+    // pinos
+    if (ok(SP.pino)){
+      const ph = cs * .82, pw = ph * SP.pino.naturalWidth / SP.pino.naturalHeight;
+      pines.forEach(([vx, vy]) => ctx.drawImage(SP.pino, ox + vx * cs - pw / 2, oy + vy * cs - ph * .92, pw, ph));
+    }
+    // casa
+    const gx = ox + (C - .5) * cs, gy = oy + R * cs;
+    if (ok(SP.casa)){
+      const cw = cs * 1.35, ch = cw * SP.casa.naturalHeight / SP.casa.naturalWidth;
+      ctx.drawImage(SP.casa, gx - cw / 2, gy - ch - cs * .02, cw, ch);
+    }
+    // Aleja
     const px = ox + (pos % C + .5) * cs, py = oy + (((pos / C) | 0) + .5) * cs;
-    if (head.complete && head.naturalWidth){
-      const w = cs * .92, hh = w * head.naturalHeight / head.naturalWidth;
-      ctx.save(); ctx.translate(px, py); ctx.scale(facing, 1); ctx.drawImage(head, -w / 2, -hh / 2, w, hh); ctx.restore();
+    if (ok(SP.aleja)){
+      const w = cs * 1.3, hh = w * SP.aleja.naturalHeight / SP.aleja.naturalWidth;
+      ctx.save(); ctx.translate(px, py); ctx.scale(facing, 1); ctx.drawImage(SP.aleja, -w / 2, -hh / 2, w, hh); ctx.restore();
     } else { ctx.fillStyle = "#6B4130"; ctx.beginPath(); ctx.arc(px, py, cs * .3, 0, 7); ctx.fill(); }
   }
 
@@ -1118,7 +1162,6 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
     rows = +b.dataset.n; build();
   }));
   $("#maze-again").onclick = build;
-  head.onload = draw;
   addEventListener("resize", size);
   size(); build();
 })();
