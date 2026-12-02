@@ -23,7 +23,7 @@ encuesta-apps-script.gs    backend de la encuesta (Google Sheets)
 Todo lo editable está en el bloque `CONFIG` al principio del `<script>` de `index.html`:
 - `wifi.ssid` / `wifi.pass`
 - `gianini.phone`: celular de Gianini Inmobiliaria, Noe y Luciano (formato `549` + característica + número)
-- `survey.endpoint`: URL de la app web de Apps Script (instrucciones en `encuesta-apps-script.gs`)
+- `survey.endpoint`: URL de la app web de Apps Script (instrucciones en `encuesta-apps-script.gs`). Cada reseña se guarda en la planilla y llega por mail.
 - `survey.whatsapp`: alternativa si no hay endpoint (la reseña llega por WhatsApp)
 
 Inventario, imanes, teléfonos e instructivos se editan en los arrays `INVENTORY`, `MAGNETS`, `CONTACTS` y `GUIDES`.
