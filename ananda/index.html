@@ -54,7 +54,11 @@ h2 em{font-style:italic;color:var(--terra-deep)}
 @keyframes wmFade{from{opacity:0}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @keyframes wordIn{from{opacity:0;transform:translateY(24px)}}
-.hero-logo{position:absolute;z-index:4;top:clamp(18px,3vw,30px);left:clamp(18px,3vw,36px);width:clamp(130px,16vw,210px);height:auto;filter:drop-shadow(0 3px 10px rgba(30,19,13,.55));animation:wmFade 1.4s ease .2s both}
+.hero-logo{position:absolute;z-index:4;top:14px;left:14px;background:rgba(251,246,238,.94);backdrop-filter:blur(10px);border-radius:99px;padding:8px 16px;box-shadow:0 6px 18px rgba(30,19,13,.25);animation:wmFade 1.2s ease .1s both}
+.hero-logo img{display:block;width:104px;height:auto}
+@media(min-width:900px){.hero-logo{display:none}}
+.nav-logo-li{display:none}
+@media(min-width:900px){.nav-logo-li{display:block;padding-right:6px;margin-right:4px;border-right:1px solid var(--line)}.nav a.nav-logo{padding:0 14px 0 10px}.nav-logo img{display:block;width:92px;height:auto}}
 .hero-shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(43,28,20,.28) 0%,rgba(43,28,20,0) 26%,rgba(43,28,20,0) 76%,rgba(30,19,13,.78) 100%)}
 .hero-bottom{position:relative;z-index:4;margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:0 clamp(16px,3.5vw,44px) clamp(18px,3.5vw,44px)}
 .hero-pill{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--body);letter-spacing:.14em;text-transform:uppercase;background:rgba(43,28,20,.45);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:8px 14px;margin-bottom:14px}
@@ -358,13 +362,14 @@ dialog.gd::backdrop{background:transparent}
 .nav a.on{color:var(--terra-deep)}
 @media(min-width:900px){
   body{padding-bottom:0}
-  .nav{top:16px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);border:1px solid var(--line);border-radius:99px;padding:0 8px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+  .nav{top:16px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);border:1px solid var(--line);border-radius:99px;padding:0 8px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
   .nav ul{height:52px;gap:2px}
   .nav a{flex-direction:row;font-size:14px;padding:0 12px;gap:7px;white-space:nowrap;min-width:0}
   .nav ul{overflow:visible;max-width:none}
   .nav a svg{width:17px;height:17px}
   html{scroll-padding-top:90px}
 }
+@media(min-width:900px) and (max-width:1140px){.nav a:not(.nav-logo) svg{display:none}.nav a{padding:0 9px;font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -375,7 +380,7 @@ dialog.gd::backdrop{background:transparent}
   <div class="hero-card">
     <img src="img/frente.jpg" alt="Frente de Ananda entre los pinos de Mar Azul" class="hero-photo ph" fetchpriority="high">
     <h1 class="sr-only">Ananda · Mar Azul</h1>
-    <img src="img/ananda-logo-crema.svg" alt="" aria-hidden="true" class="hero-logo" width="2114" height="705">
+    <a href="#inicio" class="hero-logo" aria-hidden="true" tabindex="-1"><img src="img/ananda-logo.svg" alt="" width="2114" height="705"></a>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-bottom">
       <div>
@@ -636,6 +641,7 @@ dialog.gd::backdrop{background:transparent}
 <!-- ========== NAV ========== -->
 <nav class="nav" aria-label="Secciones">
   <ul>
+    <li class="nav-logo-li"><a href="#inicio" class="nav-logo" aria-label="Ananda, ir al inicio"><img src="img/ananda-logo.svg" alt="Ananda" width="2114" height="705"></a></li>
     <li><a href="#historia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Historia</a></li>
     <li><a href="#fotos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-9 8"/></svg>Fotos</a></li>
     <li><a href="#inventario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Inventario</a></li>
