@@ -26,7 +26,10 @@ Todo lo editable está en el bloque `CONFIG` al principio del `<script>` de `ind
 - `survey.endpoint`: URL de la app web de Apps Script (instrucciones en `encuesta-apps-script.gs`)
 - `survey.whatsapp`: alternativa si no hay endpoint (la reseña llega por WhatsApp)
 
-Inventario, imanes y teléfonos se editan en los arrays `INVENTORY`, `MAGNETS` y `CONTACTS`.
+Inventario, imanes, teléfonos e instructivos se editan en los arrays `INVENTORY`, `MAGNETS`, `CONTACTS` y `GUIDES`.
+Para sumar una guía o receta: subí la imagen a `img/` y agregá una línea en `GUIDES`.
+
+Logo: `img/ananda-logo.svg` (color) e `img/ananda-logo-crema.svg` (para fondos oscuros o fotos).
 
 ## Publicar
 Es estática: sirve en GitHub Pages, Cloudflare Pages o cualquier hosting.
