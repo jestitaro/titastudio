@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ananda · Mar Azul</title>
-<meta name="description" content="Ananda, un sueño hecho hogar en el bosque de Mar Azul. Guía para huéspedes: fotos, inventario, WiFi, teléfonos útiles y descuentos locales.">
+<meta name="description" content="Ananda, un sueño hecho hogar en el bosque de Mar Azul. Guía para huéspedes: fotos, inventario, WiFi, teléfonos útiles y lugares de Mar Azul.">
 <meta name="theme-color" content="#4A2E22">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -489,12 +489,12 @@ dialog.gd::backdrop{background:transparent}
         <div class="note">
           <p class="eyebrow">Imanes útiles</p>
           <h2>La heladera <em>de Ananda</em>.</h2>
-          <p>Nuestros lugares favoritos de Mar Azul. Nombrando a Ananda tenés 5% de descuento.</p>
+          <p>Nuestros lugares favoritos de Mar Azul.<span class="promo"> Nombrando a Ananda tenés 5% de descuento.</span></p>
         </div>
         <span class="handle" aria-hidden="true"></span>
       </div>
       <div class="cooler">
-        <span class="fridge-badge">Decí “vengo de Ananda” → 5% OFF</span>
+        <span class="fridge-badge promo">Decí “vengo de Ananda” → 5% OFF</span>
         <div class="magnets" id="magnets"></div>
         <span class="handle" aria-hidden="true"></span>
         <span class="plate" aria-hidden="true">ANANDA</span>
@@ -713,6 +713,7 @@ const MAGNETS = [
   { kind: "Churrería", name: "Churros El Topo", desc: "La merienda obligada.", addr: "Av. Mar del Plata 653", url: "https://maps.app.goo.gl/uE3ZwhHixYndwsgaA", color: "m-sky", pin: "#D9692E", r: "-1deg" },
   { kind: "Lavadero", name: "Laverap", desc: "Lavado, secado y acolchados. Todos los días de 8 a 21.", addr: "Av. Mar del Plata 860", url: "https://maps.google.com/maps?cid=13190191633708466493", color: "m-mint", pin: "#4A2E22", r: "2deg" },
 ];
+const SHOW_PROMO = false;   // descuento "vengo de Ananda": activar cuando los comercios den el ok
 const SHOW_AD_SLOT = true; // imán vacío "Tu comercio acá"
 
 const CONTACTS = [
@@ -805,13 +806,14 @@ $("#help-calls").innerHTML = `
   <a class="call" href="tel:+${CONFIG.gianini.phone}">📞 Llamar a Gianini</a>`;
 
 // Heladera
+if (!SHOW_PROMO) document.querySelectorAll(".promo").forEach(el => el.remove());
 $("#magnets").innerHTML = MAGNETS.map(m => `
   <a class="magnet ${m.color}" style="--r:${m.r};--pin:${m.pin}" href="${m.url}" target="_blank" rel="noopener">
     <span class="kind">${m.kind}</span>
     <h3>${m.name}</h3>
     <p>${m.desc}</p>
     <p>${m.addr}</p>
-    <span class="deal">Nombrando a Ananda: 5% de descuento</span>
+    ${SHOW_PROMO ? `<span class="deal">Nombrando a Ananda: 5% de descuento</span>` : ""}
     <span class="go">Ver en el mapa →</span>
   </a>`).join("") + (SHOW_AD_SLOT ? `<div class="magnet slot" style="--r:-1deg"><p><strong>¿Tenés un comercio en Mar Azul?</strong><br>Este imán puede ser tuyo.</p></div>` : "");
 
