@@ -1,5 +1,5 @@
 /**
- * ANANDA · Encuesta de huéspedes + ranking de juegos
+ * ANANDA · Encuesta de huéspedes + ranking de juegos + reseñas públicas
  * Guarda cada reseña en una planilla de Google, te la manda por mail
  * y devuelve el promedio de estrellas para la reputación de la web.
  * También guarda el ranking de los juegos (hoja "Ranking"): un puntaje por
@@ -53,9 +53,11 @@ function doPost(e) {
   return json_({ ok: true });
 }
 
-// GET → { avg, count } para la reputación, o ?ranking=1 → { ranking: {...} }
+// GET → { avg, count } para la reputación, ?ranking=1 → ranking de juegos,
+//       ?resenas=1 → reseñas públicas (solo nombre de pila, cuándo vino, estrellas y lo que le encantó)
 function doGet(e) {
   if (e && e.parameter && e.parameter.ranking) return json_({ ranking: topRanking_() });
+  if (e && e.parameter && e.parameter.resenas) return json_(resenasPublicas_());
   const sh = getSheet_();
   const rows = sh.getLastRow() - 1;
   if (rows < 1) return json_({ avg: 0, count: 0 });
@@ -109,6 +111,40 @@ function getSheet_() {
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
   }
   return sh;
+}
+
+/* ---------- RESEÑAS PÚBLICAS (sitio ananda-publico) ---------- */
+// Nunca se publican "No tanto", "Nos falta", "¿Volvería?" ni el apellido.
+const ENCANTO = ["La estufa a leña","El jacuzzi","El bosque","El deck y la parrilla","La ducha exterior","La cercanía al mar","La decoración","La tranquilidad","La limpieza"];
+const TEXT_SKIP = ["huev", "verg", "sexo"];   // demasiado comunes en texto normal ("huevos", "vergüenza")
+function textoLimpio_(raw, max) {
+  const s = String(raw || "").trim().replace(/\s+/g, " ").slice(0, max);
+  if (!s) return "";
+  const norm = s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/(.)\1+/g, "$1");
+  const words = norm.split(/[^a-z0-9ñ]+/).filter(Boolean);
+  const subs = BAD_SUB.filter(w => TEXT_SKIP.indexOf(w) < 0);
+  if (words.some(w => BAD_WORD.indexOf(w) >= 0 || subs.some(b => w.indexOf(b) === 0))) return "";
+  return s;
+}
+function nombrePublico_(raw) {
+  const first = String(raw || "").trim().split(/\s+/)[0] || "";
+  const ok = nombreValido_(first);
+  return ok ? ok.charAt(0).toUpperCase() + ok.slice(1) : "Huésped";
+}
+function resenasPublicas_() {
+  const sh = getSheet_(), n = sh.getLastRow() - 1;
+  if (n < 1) return { avg: 0, count: 0, items: [] };
+  const rows = sh.getRange(2, 1, n, 6).getValues();
+  const items = [], stars = [];
+  rows.forEach(r => {
+    const e = Number(r[3]); if (!(e >= 1 && e <= 5)) return;
+    stars.push(e);
+    const tags = String(r[4] || "").split(",").map(t => t.trim()).filter(t => ENCANTO.indexOf(t) >= 0);
+    items.push({ n: nombrePublico_(r[1]), f: textoLimpio_(r[2], 30), e: e, tags: tags, t: textoLimpio_(r[5], 400), d: r[0] instanceof Date ? r[0].getTime() : 0 });
+  });
+  items.sort((a, b) => b.d - a.d);
+  const avg = stars.reduce((a, b) => a + b, 0) / stars.length;
+  return { avg: Math.round(avg * 10) / 10, count: stars.length, items: items.slice(0, 60) };
 }
 
 /* ---------- RANKING DE JUEGOS ---------- */

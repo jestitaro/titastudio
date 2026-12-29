@@ -6,6 +6,7 @@
 <title>Ananda · Mar Azul</title>
 <meta name="description" content="Ananda, un sueño hecho hogar en el bosque de Mar Azul. Guía para huéspedes: fotos, inventario, WiFi, teléfonos útiles y lugares de Mar Azul.">
 <meta name="theme-color" content="#4A2E22">
+<meta name="robots" content="noindex, nofollow"><!-- guía privada para huéspedes: que no aparezca en Google -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600;700&display=block" rel="stylesheet">
@@ -1012,7 +1013,7 @@ const STEPS = [
     exclusive: "¡Nada, está completa!", text: "¿Otra idea?" },
   { id: "volveria", type: "choice", q: "¿Volverías a Ananda?", hint: "¡Accio Ananda! 🪄 El hechizo para atraerte de vuelta." },
   { id: "recomendaria", type: "choice", q: "¿Nos recomendarías?", hint: "A tu familia, a tus amigos, al vecino…" },
-  { id: "firma", type: "sign", q: "Firmá tu reseña", hint: "Es opcional, pero nos encanta saber quién nos visitó." },
+  { id: "firma", type: "sign", q: "Firmá tu reseña", hint: "Es opcional, pero nos encanta saber quién nos visitó. Tu nombre de pila y lo que te encantó pueden aparecer en la web de Ananda." },
 ];
 const STAR_LABELS = ["Tocá una estrella", "Uy… algo salió mal", "Más o menos", "Estuvo bien", "¡Muy lindo!", "¡Que la Fuerza esté con Ananda!"];
 const STAR_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>`;
