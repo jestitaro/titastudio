@@ -70,8 +70,8 @@ h2 em{font-style:italic;color:var(--terra-deep)}
 @keyframes bob{50%{transform:translateY(6px)}}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font:600 15px var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
 .btn:active{transform:scale(.97)}
-.btn-terra{background:var(--terra);color:#fff}
-.btn-terra:hover{background:var(--terra-deep)}
+.btn-terra{background:var(--terra-deep);color:#fff}
+.btn-terra:hover{background:#8E3C15}
 .btn-ghost{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35)}
 .btn-ghost:hover{background:rgba(255,255,255,.24)}
 .btn-ink{background:var(--ink);color:#fff}
@@ -172,12 +172,12 @@ dialog.lb::backdrop{background:transparent}
 .note::before{content:"";position:absolute;top:-10px;left:28px;width:22px;height:22px;border-radius:50%;background:var(--terra);box-shadow:inset -3px -3px 0 rgba(0,0,0,.2),0 3px 5px rgba(0,0,0,.2)}
 .note h2{color:var(--ink);margin:8px 0 6px;font-size:clamp(30px,5vw,46px)}
 .note p{color:var(--ink-soft);font-size:15px}
-.fridge-badge{display:inline-block;background:var(--terra);color:#fff;font:600 13px var(--body);padding:8px 14px;border-radius:99px;transform:rotate(2deg);margin:0 0 26px}
+.fridge-badge{display:inline-block;background:var(--terra-deep);color:#fff;font:600 13px var(--body);padding:8px 14px;border-radius:99px;transform:rotate(2deg);margin:0 0 26px}
 .magnets{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
 .magnet{position:relative;color:var(--ink);border-radius:14px;padding:26px 20px 20px;text-decoration:none;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 18px rgba(0,0,0,.12);transform:rotate(var(--r,0deg));transition:transform .2s,box-shadow .2s}
 .magnet:hover{transform:rotate(0) translateY(-4px);box-shadow:0 14px 26px rgba(0,0,0,.16)}
 .magnet::before{content:"";position:absolute;top:-9px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--pin,#4A2E22);box-shadow:inset -3px -3px 0 rgba(0,0,0,.2),0 3px 5px rgba(0,0,0,.2)}
-.magnet .kind{font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.magnet .kind{font:600 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--wood)}
 .magnet h3{font:600 26px/1.05 var(--display)}
 .magnet p{font-size:14px;line-height:1.45}
 .magnet .deal{margin-top:8px;font:600 13px var(--body);background:rgba(255,255,255,.65);border:1.5px dashed currentColor;border-radius:10px;padding:8px 10px}
@@ -195,11 +195,13 @@ dialog.lb::backdrop{background:transparent}
 .wifi-field code{font:600 22px/1.2 var(--body);word-break:break-all}
 .copy{min-height:36px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 13px var(--body);cursor:pointer}
 .copy:hover{background:rgba(255,255,255,.12)}
-.sos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:36px}
+.sos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:36px}
 @media(min-width:760px){.sos{grid-template-columns:repeat(4,1fr)}}
 .sos a{background:#F7E1D3;border-radius:16px;padding:18px;text-decoration:none;display:flex;flex-direction:column;gap:2px;min-height:110px;justify-content:space-between}
 .sos a:hover{background:#F2D1BC}
-.sos b{font:400 44px/1 var(--display);color:var(--terra-deep)}
+.sos span,.sos small{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:359px){.sos a{padding:14px 12px}.sos span{font-size:15px}}
+.sos b{font:400 clamp(32px,10vw,44px)/1 var(--display);color:var(--terra-deep)}
 .sos span{font-weight:600}
 .sos small{color:var(--ink-soft);font-size:13px}
 .groups{display:grid;gap:32px}
@@ -355,7 +357,7 @@ dialog.gd::backdrop{background:transparent}
 @media(max-width:599px){.game-tabs{width:100%}.game-tabs button{flex:1 1 auto;padding:0 10px;font-size:14px}.game-tabs .lg{display:none}}
 @media(hover:none){.kbd-hint{display:none}}
 .game-tabs button:hover{color:var(--ink);background:var(--paper)}
-.game-tabs button[aria-selected="true"]{background:var(--terra);color:#fff}
+.game-tabs button[aria-selected="true"]{background:var(--terra-deep);color:#fff}
 .game-tabs button:focus-visible,.player:focus-visible{outline:3px solid var(--wood);outline-offset:2px}
 .player{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:1px dashed rgba(43,28,20,.35);background:none;font:600 14px var(--body);color:var(--ink);cursor:pointer}
 .player:hover{background:#fff}
@@ -394,7 +396,7 @@ dialog.gd::backdrop{background:transparent}
 @media(min-width:760px){.rank-list{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto)}}
 .rank-list li{counter-increment:r;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
 .rank-list li::before{content:counter(r);font:600 13px var(--body);color:var(--ink-soft);width:26px;height:26px;border-radius:50%;background:var(--cream);display:grid;place-items:center}
-.rank-list li:nth-child(1)::before{background:var(--terra);color:#fff}
+.rank-list li:nth-child(1)::before{background:var(--terra-deep);color:#fff}
 .rank-list li:nth-child(2)::before{background:#F2A47A;color:var(--ink)}
 .rank-list li:nth-child(3)::before{background:var(--terra-soft);color:var(--terra-deep)}
 .rank-list li.me{font-weight:700}
@@ -464,7 +466,7 @@ dialog.who::backdrop{background:rgba(43,28,20,.55)}
     <h2>Teléfonos <em>útiles</em>.</h2>
     <p class="lead">Tocá cualquier número para llamar directo.</p>
 
-    <div class="wifi" aria-label="Datos de WiFi">
+    <div class="wifi" role="group" aria-label="Datos de WiFi">
       <div class="wifi-ico" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16.1a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="#fff"/></svg>
       </div>
@@ -632,7 +634,7 @@ dialog.who::backdrop{background:rgba(43,28,20,.55)}
             </div>
           </div>
         </div>
-        <div class="pad" aria-label="Controles">
+        <div class="pad" role="group" aria-label="Controles del laberinto">
           <button type="button" class="up" data-d="up" aria-label="Arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
           <button type="button" class="left" data-d="left" aria-label="Izquierda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
           <button type="button" class="down" data-d="down" aria-label="Abajo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
