@@ -1,7 +1,9 @@
 /**
- * ANANDA · Encuesta de huéspedes
+ * ANANDA · Encuesta de huéspedes + ranking de juegos
  * Guarda cada reseña en una planilla de Google, te la manda por mail
  * y devuelve el promedio de estrellas para la reputación de la web.
+ * También guarda el ranking de los juegos (hoja "Ranking"): un puntaje por
+ * nombre y juego, el mejor. Para borrar a alguien, borrá su fila en esa hoja.
  *
  * Cómo instalarlo (5 minutos):
  * 1. Creá una planilla nueva en Google Sheets (ej: "Ananda · Reseñas").
@@ -33,6 +35,7 @@ const HEADERS = [
 
 function doPost(e) {
   const d = JSON.parse(e.postData.contents || "{}");
+  if (d.tipo === "ranking") return guardarPuntaje_(d);
   const stars = Number(d.estrellas);
   if (!(stars >= 1 && stars <= 5)) return json_({ ok: false, error: "estrellas inválidas" });
 
@@ -50,8 +53,9 @@ function doPost(e) {
   return json_({ ok: true });
 }
 
-// GET → { avg, count } para mostrar la reputación en la web
-function doGet() {
+// GET → { avg, count } para la reputación, o ?ranking=1 → { ranking: {...} }
+function doGet(e) {
+  if (e && e.parameter && e.parameter.ranking) return json_({ ranking: topRanking_() });
   const sh = getSheet_();
   const rows = sh.getLastRow() - 1;
   if (rows < 1) return json_({ avg: 0, count: 0 });
@@ -103,6 +107,63 @@ function getSheet_() {
     sh.appendRow(HEADERS);
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
+  }
+  return sh;
+}
+
+/* ---------- RANKING DE JUEGOS ---------- */
+const RANK_SHEET = "Ranking";
+const RANK_MAX = { laberinto: 600, rompecabezas: 600, bloques: 200000 };   // tope de puntos por juego
+const BAD_SUB = ["puta","puto","putit","mierd","pelotud","bolud","forro","forra","conchud","conchadetu","conchetum","chupal","chupam","chupapij","verga","poronga","chota","choto","garch","pajer","pajin","trolo","trola","maricon","marica","hijodep","hdp","sorete","culiad","culead","mogolic","retrasad","pendej","cornud","imbecil","estupid","idiot","tarad","nazi","hitler","fuck","shit","bitch","pussy","asshole","cunt","nigg","negrodemierd","porn","sexo","coger","cojer","cogid","cagon","cagar","cagad","ojete","tetona","pajero","malparid","gonorrea","cabron","zorra","perra","huev","weon","verg"];
+const BAD_WORD = ["gil","gila","pene","pito","pija","pedo","caca","teta","tetas","orto","culo","ano","dick","cock","fag","bobo","boba","tonto","tonta","sexy","xxx","ql","ctm","lpm","lpqtp","nabo","nab"];
+
+function nombreValido_(raw) {
+  const s = String(raw || "").trim().replace(/\s+/g, " ");
+  if (s.length < 2 || s.length > 16) return "";
+  if (!/^[\p{L}\p{N} .'-]+$/u.test(s) || !/\p{L}/u.test(s)) return "";
+  const leet = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b" };
+  const norm = s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[0134578]/g, c => leet[c]).replace(/(.)\1+/g, "$1");
+  const words = norm.split(/[ .'-]+/).filter(Boolean), compact = words.join("");
+  if (BAD_SUB.some(w => compact.includes(w)) || BAD_WORD.some(w => words.indexOf(w) >= 0 || compact === w)) return "";
+  return s;
+}
+const clave_ = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+function guardarPuntaje_(d) {
+  const juego = String(d.juego || ""), pts = Math.round(Number(d.puntos)), nombre = nombreValido_(d.nombre);
+  if (!RANK_MAX[juego] || !(pts > 0 && pts <= RANK_MAX[juego]) || !nombre) return json_({ ok: false });
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const sh = getRankSheet_(), n = sh.getLastRow() - 1, k = clave_(nombre);
+    const rows = n > 0 ? sh.getRange(2, 1, n, 6).getValues() : [];
+    const i = rows.findIndex(r => r[0] === juego && r[2] === k);
+    if (i < 0) sh.appendRow([juego, nombre, k, pts, new Date(), 1]);
+    else {
+      const r = rows[i], fila = i + 2;
+      sh.getRange(fila, 6).setValue(Number(r[5] || 0) + 1);
+      if (pts > Number(r[3])) sh.getRange(fila, 2, 1, 4).setValues([[nombre, k, pts, new Date()]]);
+    }
+  } finally { lock.releaseLock(); }
+  return json_({ ok: true });
+}
+
+function topRanking_() {
+  const out = {}; Object.keys(RANK_MAX).forEach(j => out[j] = []);
+  const sh = getRankSheet_(), n = sh.getLastRow() - 1;
+  if (n < 1) return out;
+  sh.getRange(2, 1, n, 4).getValues().forEach(r => { if (out[r[0]] && nombreValido_(r[1])) out[r[0]].push({ n: String(r[1]), p: Number(r[3]) }); });
+  Object.keys(out).forEach(j => out[j] = out[j].sort((a, b) => b.p - a.p).slice(0, 10));
+  return out;
+}
+
+function getRankSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(RANK_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(RANK_SHEET);
+    sh.appendRow(["Juego", "Nombre", "Clave", "Puntos", "Fecha", "Partidas"]);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, 6).setFontWeight("bold");
   }
   return sh;
 }

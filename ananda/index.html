@@ -120,8 +120,6 @@ dialog.lb::backdrop{background:transparent}
 .facts span{font-size:14px;color:var(--ink-soft)}
 .help{background:var(--terra-soft);border-radius:var(--radius);padding:20px 22px;margin-bottom:28px}
 .help p{font-weight:500}
-.inv li.note{color:var(--terra-deep);font-weight:600}
-.inv li.note::before{background:transparent;border:2px solid var(--terra)}
 .kit{--rib-x:clamp(52px,9vw,96px);--rib-y:clamp(46px,6vw,58px);position:relative;background:var(--wood);color:#F6EBDD;border-radius:var(--radius);padding:calc(var(--rib-y) + clamp(26px,4vw,38px)) calc(var(--rib-x) + 24px) clamp(26px,4vw,38px) clamp(22px,4vw,40px);margin-bottom:28px;overflow:hidden}
 .kit::before,.kit::after{content:"";position:absolute;background:#E08B5A;opacity:.85}
 .kit::before{top:0;bottom:0;right:var(--rib-x);width:2px}
@@ -144,23 +142,21 @@ dialog.lb::backdrop{background:transparent}
 .inv-head h3{font:400 clamp(26px,3.4vw,34px)/1.1 var(--display)}
 .inv-head p{color:var(--ink-soft);font-size:15px;margin-top:6px}
 .help-end{margin:28px 0 0}
-.inv{display:grid;gap:12px;align-items:start}
-@media(min-width:760px){.inv{grid-template-columns:1fr 1fr}}
-.inv details{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.inv summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;font:600 17px var(--body)}
-.inv summary::-webkit-details-marker{display:none}
-.inv summary small{font-weight:500;color:var(--ink-soft);font-size:13px}
-.inv summary:hover{background:var(--paper)}
-.inv summary .chev{flex:none;display:flex;align-items:center;gap:6px;font:600 13px var(--body);color:var(--terra-deep)}
-.inv summary .chev i{width:32px;height:32px;border-radius:50%;background:var(--terra-soft);display:grid;place-items:center;transition:transform .25s,background .2s}
-.inv summary .chev svg{width:16px;height:16px;stroke:var(--terra-deep)}
-.inv summary:hover .chev i{background:#F2CBB0}
-.inv details[open] .chev i{transform:rotate(180deg)}
-.inv details[open] .chev-txt{display:none}
-.inv details:not([open]) .chev-close{display:none}
-.inv ul{list-style:none;padding:0 20px 18px;display:grid;gap:2px}
-.inv li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:16px}
-.inv li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--terra);margin-top:9px}
+.inv{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.inv-tabs{display:flex;gap:6px;padding:10px;background:var(--cream);overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.inv-tabs::-webkit-scrollbar{display:none}
+.inv-tabs button{flex:none;border:0;background:none;min-height:42px;padding:0 16px;border-radius:99px;font:600 15px var(--body);color:var(--ink-soft);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.inv-tabs button small{font-weight:500;opacity:.7;margin-left:4px}
+.inv-tabs button:hover{background:rgba(255,255,255,.6);color:var(--ink)}
+.inv-tabs button[aria-selected="true"]{background:var(--wood);color:#fff}
+.inv-tabs button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.inv-panel{padding:8px clamp(18px,3vw,28px) 22px}
+.inv-panel ul{list-style:none;display:grid;column-gap:32px}
+@media(min-width:640px){.inv-panel ul{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.inv-panel ul{grid-template-columns:1fr 1fr 1fr}}
+.inv-panel li{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.inv-panel li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--terra);margin-top:8px}
+.inv-note{margin-top:16px;font-size:14px;color:var(--ink-soft)}
 
 /* HELADERA */
 /* La sección ES la heladera: pared marrón + puerta esmaltada crema */
@@ -317,13 +313,12 @@ dialog.gd::backdrop{background:transparent}
 .gd-bar button{width:44px;padding:0;justify-content:center;font-size:20px}
 
 /* JUEGO */
-#juego{background:var(--cream)}
+#juegos{background:var(--cream)}
 
 
 .game-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .game-run{width:clamp(200px,24vw,310px);height:auto;flex:none;margin:0 130px -6px 0}
 @media(max-width:759px){.game-head{flex-direction:column-reverse;align-items:flex-start;gap:6px}.game-run{width:190px;margin:0 0 0 -6px}}
-.game-wrap{margin-top:34px}
 .game{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(14px,3vw,24px)}
 .deco{position:absolute;pointer-events:none;height:auto;z-index:1}
 .deco-pino{width:72px;right:26px;top:-108px}
@@ -350,6 +345,73 @@ dialog.gd::backdrop{background:transparent}
 .pad svg{width:24px;height:24px}
 .pad .up{grid-column:2}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}
 .game-hint{text-align:center;font-size:14px;color:var(--ink-soft);margin-top:12px}
+.btn-line{background:none;color:var(--ink);border:1px solid rgba(43,28,20,.25)}
+.btn-line:hover{background:var(--cream)}
+.game-wrap{margin-top:18px}
+.games-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
+.game-tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.game-tabs::-webkit-scrollbar{display:none}
+.game-tabs button{flex:none;border:0;background:none;min-height:42px;padding:0 18px;border-radius:99px;font:600 15px var(--body);color:var(--ink-soft);cursor:pointer;white-space:nowrap}
+@media(max-width:599px){.game-tabs{width:100%}.game-tabs button{flex:1 1 auto;padding:0 10px;font-size:14px}.game-tabs .lg{display:none}}
+@media(hover:none){.kbd-hint{display:none}}
+.game-tabs button:hover{color:var(--ink);background:var(--paper)}
+.game-tabs button[aria-selected="true"]{background:var(--terra);color:#fff}
+.game-tabs button:focus-visible,.player:focus-visible{outline:3px solid var(--wood);outline-offset:2px}
+.player{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:1px dashed rgba(43,28,20,.35);background:none;font:600 14px var(--body);color:var(--ink);cursor:pointer}
+.player:hover{background:#fff}
+.player-dot{width:10px;height:10px;border-radius:50%;background:var(--stone)}
+.player.named{border-style:solid;background:#fff}
+.player.named .player-dot{background:var(--terra)}
+.game-intro{color:var(--ink-soft);font-size:15px;max-width:70ch;margin:0 0 14px}
+.gpanel[hidden]{display:none}
+.win-rank{font-weight:600;opacity:1!important}
+.win-rank:empty{display:none}
+.win-rank button{background:none;border:0;color:#F6C9A8;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+/* rompecabezas */
+.pz-area{display:grid;gap:16px;align-items:start}
+@media(min-width:760px){.pz-area{grid-template-columns:1fr 200px}}
+.pz-box{position:relative}
+.pz{display:grid;gap:2px;aspect-ratio:var(--ar,16/9);background:var(--wood);border-radius:14px;overflow:hidden;padding:2px;touch-action:manipulation;user-select:none}
+.pz button{border:0;padding:0;background-repeat:no-repeat;cursor:pointer;border-radius:3px;transition:transform .12s,box-shadow .12s,filter .2s;position:relative}
+.pz button:focus-visible{outline:3px solid var(--terra);outline-offset:-3px;z-index:2}
+.pz button.sel{box-shadow:inset 0 0 0 4px var(--terra);transform:scale(.94);z-index:1}
+.pz button.ok{cursor:default}
+.pz.done{gap:0;padding:0}
+.pz.done button{border-radius:0}
+.pz-ref{margin:0}
+.pz-ref img{width:100%;border-radius:10px;display:block;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.pz-ref figcaption{font-size:13px;color:var(--ink-soft);margin-top:6px}
+@media(max-width:759px){.pz-ref{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}.pz-ref figcaption{margin:0}}
+/* bloques */
+.bl-box{position:relative;max-width:460px;margin:0 auto}
+#bl{display:block;width:100%;aspect-ratio:8/11.2;touch-action:none;border-radius:14px;background:var(--paper);outline:none}
+#bl:focus-visible{box-shadow:0 0 0 3px var(--terra)}
+/* ranking */
+.rank{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,3vw,26px)}
+.rank-head h3{font:400 clamp(24px,3vw,30px)/1.1 var(--display)}
+.rank-head p{font-size:14px;color:var(--ink-soft);margin-top:4px}
+.rank-list{list-style:none;counter-reset:r;display:grid;column-gap:32px;margin-top:12px}
+@media(min-width:760px){.rank-list{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto)}}
+.rank-list li{counter-increment:r;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rank-list li::before{content:counter(r);font:600 13px var(--body);color:var(--ink-soft);width:26px;height:26px;border-radius:50%;background:var(--cream);display:grid;place-items:center}
+.rank-list li:nth-child(1)::before{background:var(--terra);color:#fff}
+.rank-list li:nth-child(2)::before{background:#F2A47A;color:var(--ink)}
+.rank-list li:nth-child(3)::before{background:var(--terra-soft);color:var(--terra-deep)}
+.rank-list li.me{font-weight:700}
+.rank-list li.me span:first-child::after{content:" (vos)";font-weight:500;color:var(--terra-deep);font-size:13px}
+.rank-list b{font:600 15px var(--body);font-variant-numeric:tabular-nums}
+.rank-list .empty{display:block;grid-column:1/-1;border:0;color:var(--ink-soft)}
+.rank-list .empty::before{display:none}
+/* quién juega */
+dialog.who{border:0;border-radius:var(--radius);padding:0;width:min(420px,calc(100% - 32px));box-shadow:0 30px 60px rgba(0,0,0,.35);color:var(--ink)}
+dialog.who::backdrop{background:rgba(43,28,20,.55)}
+.who form{padding:26px}
+.who h3{font:400 30px/1.1 var(--display)}
+.who p{color:var(--ink-soft);font-size:15px;margin:6px 0 16px}
+.who input{width:100%;min-height:50px;border:1.5px solid rgba(43,28,20,.25);border-radius:12px;padding:0 14px;font:500 17px var(--body);color:var(--ink);background:var(--paper)}
+.who input:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 3px var(--terra-soft)}
+.who-err{color:#B3261E!important;font-weight:600;font-size:14px!important;margin:8px 0 0!important;min-height:1.2em}
+.who-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
 @media(min-width:900px) and (hover:hover) and (pointer:fine){.pad{display:none}}
 
 /* NAV inferior (mobile) / superior (desktop) */
@@ -451,9 +513,9 @@ dialog.gd::backdrop{background:transparent}
     </div>
     <div class="inv-head">
       <h3>Inventario por ambiente</h3>
-      <p>Tocá cada ambiente para ver lo que hay.</p>
+      <p>Elegí un ambiente para ver lo que hay.</p>
     </div>
-    <div class="inv" id="inv"></div>
+    <div class="inv" id="inv"><div class="inv-tabs" role="tablist" aria-label="Ambientes" id="inv-tabs"></div><div class="inv-panel" role="tabpanel" id="inv-panel" tabindex="0"></div></div>
     <div class="help help-end">
       <p>Si algo falta o no funciona, avisanos así lo resolvemos rápido. Escribile a Gianini Inmobiliaria (te atienden Noe o Luciano):</p>
       <div class="calls" id="help-calls"></div>
@@ -524,24 +586,35 @@ dialog.gd::backdrop{background:transparent}
   </div>
 </section>
 
-<!-- ========== JUEGO ========== -->
-<section id="juego">
+<!-- ========== JUEGOS ========== -->
+<section id="juegos">
   <div class="wrap">
     <div class="game-head">
       <div>
-        <p class="eyebrow">Para los más chicos</p>
-        <h2>Ayudá a <em>Aleja</em> a volver a casa.</h2>
-        <p class="lead">Aleja, la comadreja overa de Ananda, salió a pasear por el bosque y se perdió. Guiala por el laberinto hasta su casita.</p>
+        <p class="eyebrow">Juegos</p>
+        <h2>Un rato de juego <em>en Ananda</em>.</h2>
+        <p class="lead">Tres juegos para los ratos de casa. Anotá tu nombre y competí en el ranking con todos los que pasaron por Ananda.</p>
       </div>
       <img class="game-run" src="img/aleja-corre-full.webp" alt="Aleja, la comadreja overa, corriendo" width="720" height="332" loading="lazy">
+    </div>
+    <div class="games-bar">
+      <div class="game-tabs" role="tablist" aria-label="Juegos">
+        <button type="button" role="tab" id="gt-laberinto" aria-controls="gp-laberinto" aria-selected="true">Laberinto<span class="lg"> de Aleja</span></button>
+        <button type="button" role="tab" id="gt-rompecabezas" aria-controls="gp-rompecabezas" aria-selected="false" tabindex="-1">Rompecabezas</button>
+        <button type="button" role="tab" id="gt-bloques" aria-controls="gp-bloques" aria-selected="false" tabindex="-1">Bloques</button>
+      </div>
+      <button type="button" class="player" id="player-btn"><span class="player-dot" aria-hidden="true"></span><span id="player-label">Anotá tu nombre</span></button>
     </div>
     <div class="game-wrap">
       <div class="game">
         <img class="deco deco-pino" src="img/pino.webp" alt="" aria-hidden="true" loading="lazy">
         <img class="deco deco-pino2" src="img/pino.webp" alt="" aria-hidden="true" loading="lazy">
         <img class="deco deco-tronco" src="img/tronco.webp" alt="" aria-hidden="true" loading="lazy">
-        <div class="game-top">
-          <div class="levels" role="group" aria-label="Dificultad">
+
+        <div class="gpanel" role="tabpanel" id="gp-laberinto" aria-labelledby="gt-laberinto">
+          <p class="game-intro">Aleja, la comadreja overa de Ananda, salió a pasear por el bosque y se perdió. Guiala hasta su casita: cuanto más difícil y más rápido, más puntos.</p>
+          <div class="game-top">
+          <div class="levels" role="group" aria-label="Dificultad del laberinto" data-game="laberinto">
             <button type="button" data-n="6" aria-pressed="true">Fácil</button>
             <button type="button" data-n="9" aria-pressed="false">Medio</button>
             <button type="button" data-n="12" aria-pressed="false">Difícil</button>
@@ -554,7 +627,7 @@ dialog.gd::backdrop{background:transparent}
             <div>
               <img src="img/casa.webp" alt="" class="win-casa">
               <h3>¡Aleja llegó a casa!</h3>
-              <p id="maze-win-txt">Lo lograste.</p>
+              <p id="maze-win-txt">Lo lograste.</p><p class="win-rank" id="maze-win-rank"></p>
               <button type="button" class="btn btn-terra" id="maze-again">Jugar otro laberinto</button>
             </div>
           </div>
@@ -566,10 +639,66 @@ dialog.gd::backdrop{background:transparent}
           <button type="button" class="right" data-d="right" aria-label="Derecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>
         <p class="game-hint">Usá las flechas, deslizá el dedo sobre el laberinto o tocá los botones.</p>
+        </div>
+
+        <div class="gpanel" role="tabpanel" id="gp-rompecabezas" aria-labelledby="gt-rompecabezas" hidden>
+          <p class="game-intro">Armá la foto de la casa. Tocá dos piezas para cambiarlas de lugar; las que quedan en su sitio se fijan solas.</p>
+          <div class="game-top">
+            <div class="levels" role="group" aria-label="Dificultad del rompecabezas" data-game="rompecabezas">
+              <button type="button" data-n="3" aria-pressed="true">Fácil</button>
+              <button type="button" data-n="4" aria-pressed="false">Medio</button>
+              <button type="button" data-n="5" aria-pressed="false">Difícil</button>
+            </div>
+            <span class="game-steps" id="pz-stat" aria-live="polite">Movimientos: 0</span>
+          </div>
+          <div class="pz-area">
+            <div class="pz-box">
+              <div class="pz" id="pz" role="grid" aria-label="Rompecabezas"></div>
+              <div class="maze-win" id="pz-win" hidden><div><h3>¡Foto armada!</h3><p id="pz-win-txt"></p><p class="win-rank" id="pz-win-rank"></p><button type="button" class="btn btn-terra" id="pz-again">Armar otra foto</button></div></div>
+            </div>
+            <figure class="pz-ref"><img id="pz-ref" alt="Así tiene que quedar"><figcaption>Así tiene que quedar</figcaption></figure>
+          </div>
+          <p class="game-hint kbd-hint">Con teclado: moverte con las flechas y elegir con Enter.</p>
+        </div>
+
+        <div class="gpanel" role="tabpanel" id="gp-bloques" aria-labelledby="gt-bloques" hidden>
+          <p class="game-intro">Arrastrá las piezas al tablero. Completá filas o columnas para limpiarlas. Se termina cuando ninguna pieza entra.</p>
+          <div class="game-top">
+            <span class="game-steps" id="bl-score" aria-live="polite">Puntos: 0</span>
+            <span class="game-steps" id="bl-best">Tu récord: 0</span>
+          </div>
+          <div class="bl-box">
+            <canvas id="bl" aria-label="Juego de bloques: arrastrá cada pieza al tablero"></canvas>
+            <div class="maze-win" id="bl-win" hidden><div><h3>¡No entran más piezas!</h3><p id="bl-win-txt"></p><p class="win-rank" id="bl-win-rank"></p><button type="button" class="btn btn-terra" id="bl-again">Jugar de nuevo</button></div></div>
+          </div>
+          <p class="game-hint">También podés tocar una pieza y después tocar el casillero donde va.</p>
+        </div>
       </div>
+    </div>
+
+    <div class="rank" aria-live="polite">
+      <div class="rank-head">
+        <h3>Ranking · <span id="rank-game">Laberinto de Aleja</span></h3>
+        <p id="rank-sub">Los mejores puntajes de todos los que jugaron en Ananda.</p>
+      </div>
+      <ol class="rank-list" id="rank-list"></ol>
     </div>
   </div>
 </section>
+
+<dialog class="who" id="who" aria-labelledby="who-title">
+  <form method="dialog" id="who-form" novalidate>
+    <h3 id="who-title">¿Quién juega?</h3>
+    <p id="who-sub">Tu nombre aparece en el ranking de Ananda.</p>
+    <label for="who-name" class="sr-only">Nombre</label>
+    <input id="who-name" maxlength="16" autocomplete="nickname" autocapitalize="words" placeholder="Ej: Tomi, Abuela Mónica" required>
+    <p class="who-err" id="who-err" role="alert"></p>
+    <div class="who-actions">
+      <button type="button" class="btn btn-line" id="who-cancel">Ahora no</button>
+      <button type="submit" class="btn btn-terra" id="who-ok">Guardar</button>
+    </div>
+  </form>
+</dialog>
 
 <!-- ========== ENCUESTA + GIANINI ========== -->
 <section id="encuesta">
@@ -649,7 +778,7 @@ dialog.gd::backdrop{background:transparent}
     <li><a href="#instructivos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5z"/><path d="M4 19.5A2 2 0 0 0 6 21h13"/><path d="M9 7h6M9 11h4"/></svg>Instructivos</a></li>
     <li><a href="#heladera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M8 5v2M8 13v3"/></svg>Heladera</a></li>
     <li><a href="#historia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Historia</a></li>
-    <li><a href="#juego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h6v6M15 3v6h-3M21 15h-6v6M9 21v-3"/></svg>Juego</a></li>
+    <li><a href="#juegos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h6v6M15 3v6h-3M21 15h-6v6M9 21v-3"/></svg>Juegos</a></li>
     <li><a href="#encuesta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>Opiná</a></li>
   </ul>
 </nav>
@@ -702,7 +831,7 @@ const INVENTORY = [
   { name: "Cocina y comedor", items: ["Heladera con freezer","Cocina a gas con horno","Horno eléctrico","Pava eléctrica","Tostadora","Cafetera italiana","Extractor","Mesa de comedor con sillas","Vajilla y utensilios de cocina","Tacho de residuos"] },
   { name: "Living", items: ["Sillón esquinero","Televisor","WiFi","Ventilador"] },
   { name: "Calefacción", items: ["Estufa a leña con leñero","Caloventores en todas las habitaciones","Estufa a garrafa móvil"] },
-  { name: "Habitaciones", items: ["Jacuzzi en la habitación de planta alta","Televisores en las habitaciones de planta alta","Vestidor en la habitación con cama de 2 plazas","Cajoneras","Percheros con estantes","Cortinas blackout","Ventiladores","Acolchados y almohadas",{ note: "No incluye sábanas: traé las tuyas" }] },
+  { name: "Habitaciones", items: ["Jacuzzi en la habitación de planta alta","Televisores en las habitaciones de planta alta","Vestidor en la habitación con cama de 2 plazas","Cajoneras","Percheros con estantes","Cortinas blackout","Ventiladores","Acolchados y almohadas",{ note: "No incluye sábanas ni toallas." }] },
   { name: "Baños y lavado", items: ["2 baños (1 en suite)","Toalleros en ambos baños","Tachos de residuos en ambos baños","Secador de pelo","Agua caliente","Secarropas"] },
   { name: "Limpieza", items: ["Escoba","Secador","Pala","Balde"] },
   { name: "Exterior", items: ["Parrilla","Deck con pérgola","Mesa y sillas de exterior","Ducha exterior","Bacha exterior"] },
@@ -799,11 +928,24 @@ lb.addEventListener("touchend", e => { if (touchX === null) return; const dx = e
 lb.addEventListener("click", e => { if (e.target.classList.contains("lb-inner")) lb.close(); });
 
 // Inventario
-$("#inv").innerHTML = INVENTORY.map((c, i) => `
-  <details>
-    <summary><span>${c.name} <small>· ${c.items.length}</small></span><span class="chev" aria-hidden="true"><span class="chev-txt">Ver</span><span class="chev-close">Cerrar</span><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></i></span></summary>
-    <ul>${c.items.map(it => typeof it === "string" ? `<li>${it}</li>` : `<li class="note">${it.note}</li>`).join("")}</ul>
-  </details>`).join("");
+const invTabs = $("#inv-tabs"), invPanel = $("#inv-panel");
+invTabs.innerHTML = INVENTORY.map((c, i) => `<button type="button" role="tab" id="inv-t${i}" aria-controls="inv-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${c.name}<small>${c.items.filter(it => typeof it === "string").length}</small></button>`).join("");
+function invShow(i, focus){
+  const c = INVENTORY[i], items = c.items.filter(it => typeof it === "string"), note = c.items.find(it => it.note);
+  invTabs.querySelectorAll("button").forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
+  const b = invTabs.children[i]; invPanel.setAttribute("aria-labelledby", b.id);
+  invPanel.innerHTML = `<ul>${items.map(it => `<li>${it}</li>`).join("")}</ul>${note ? `<p class="inv-note">${note.note}</p>` : ""}`;
+  if (focus) b.focus();
+  const tl = invTabs.getBoundingClientRect(), bl = b.getBoundingClientRect();
+  if (bl.left < tl.left || bl.right > tl.right - 28) invTabs.scrollBy({ left: bl.left - tl.left - 20, behavior: "smooth" });
+}
+invTabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) invShow([...invTabs.children].indexOf(b)); });
+invTabs.addEventListener("keydown", e => {
+  const n = INVENTORY.length, cur = [...invTabs.children].findIndex(b => b.getAttribute("aria-selected") === "true");
+  const k = { ArrowRight: (cur + 1) % n, ArrowLeft: (cur - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+  if (k !== undefined){ e.preventDefault(); invShow(k, true); }
+});
+invShow(0);
 
 // Ayuda (inventario) → Gianini
 $("#help-calls").innerHTML = `
@@ -883,7 +1025,7 @@ qSteps.innerHTML = STEPS.map((s, i) => {
       `<button type="button" class="choice" aria-pressed="false" data-v="${v}"><span class="emo" aria-hidden="true">${e}</span>${v}</button>`).join("")}</div>`;
   if (s.type === "sign") body = `<input data-t="nombre" placeholder="Tu nombre" autocomplete="given-name">
       <input data-t="fecha" placeholder="¿Cuándo viniste? Ej: enero 2027">`;
-  return `<fieldset class="step" data-i="${i}" style="border:0"><legend class="sr" hidden>${s.q}</legend><h3>${s.q}</h3><p class="hint">${s.hint}</p>${body}</fieldset>`;
+  return `<fieldset class="step" data-i="${i}" style="border:0"><legend class="sr-only" hidden>${s.q}</legend><h3>${s.q}</h3><p class="hint">${s.hint}</p>${body}</fieldset>`;
 }).join("");
 
 const stepEls = [...qSteps.querySelectorAll(".step")];
@@ -1032,6 +1174,346 @@ $("#gd-close").onclick = () => gd.close();
 gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close(); });
 
 /* =========================================================
+   JUEGOS: pestañas, nombre del jugador y ranking
+   ========================================================= */
+const GAMES = {};
+const fmtTime = s => s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`;
+const GAME_NAMES = { laberinto: "Laberinto de Aleja", rompecabezas: "Rompecabezas", bloques: "Bloques" };
+
+// Filtro de nombres: malas palabras e insultos (el Apps Script repite el mismo control)
+const BAD_SUB = ["puta","puto","putit","mierd","pelotud","bolud","forro","forra","conchud","conchadetu","conchetum","chupal","chupam","chupapij","verga","poronga","chota","choto","garch","pajer","pajin","trolo","trola","maricon","marica","hijodep","hdp","sorete","culiad","culead","mogolic","retrasad","pendej","cornud","imbecil","estupid","idiot","tarad","nazi","hitler","fuck","shit","bitch","pussy","asshole","cunt","nigg","negrodemierd","porn","sexo","coger","cojer","cogid","cagon","cagar","cagad","ojete","tetona","pajero","malparid","gonorrea","cabron","zorra","perra","huev","weon","verg"];
+const BAD_WORD = ["gil","gila","pene","pito","pija","pedo","caca","teta","tetas","orto","culo","ano","dick","cock","fag","bobo","boba","tonto","tonta","sexy","xxx","ql","ctm","lpm","lpqtp","nabo","nab"];
+function nombreProblema(raw){
+  const s = String(raw || "").trim().replace(/\s+/g, " ");
+  if (s.length < 2) return "Escribí al menos 2 letras.";
+  if (s.length > 16) return "Usá hasta 16 caracteres.";
+  if (!/^[\p{L}\p{N} .'-]+$/u.test(s) || !/\p{L}/u.test(s)) return "Usá solo letras, números y espacios.";
+  const leet = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b" };
+  const norm = s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[0134578]/g, c => leet[c]).replace(/(.)\1+/g, "$1");
+  const words = norm.split(/[ .'-]+/).filter(Boolean), compact = words.join("");
+  if (BAD_SUB.some(w => compact.includes(w)) || BAD_WORD.some(w => words.includes(w) || compact === w)) return "Ese nombre no está permitido. Probá con otro.";
+  return "";
+}
+const keyName = s => s.trim().replace(/\s+/g, " ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+const RANK = (() => {
+  const NKEY = "ananda-jugador", LKEY = "ananda-records";
+  const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  let name = get(NKEY, ""), data = null, game = "laberinto", pending = null;
+  const btn = $("#player-btn"), label = $("#player-label"), list = $("#rank-list");
+
+  function paintName(){
+    btn.classList.toggle("named", !!name);
+    label.textContent = name ? `Juega: ${name}` : "Anotá tu nombre";
+    btn.setAttribute("aria-label", name ? `Juega ${name}. Cambiar nombre` : "Anotá tu nombre para el ranking");
+  }
+  function merge(arr, n, p){
+    const k = keyName(n), out = (arr || []).slice(), i = out.findIndex(r => keyName(r.n) === k);
+    if (i < 0) out.push({ n, p }); else if (p > out[i].p) out[i] = { n, p };
+    return out.sort((a, b) => b.p - a.p);
+  }
+  function localBoard(g){ return (get(LKEY, {})[g] || []).sort((a, b) => b.p - a.p); }
+  function render(){
+    $("#rank-game").textContent = GAME_NAMES[game];
+    $("#rank-sub").textContent = data ? "Los mejores puntajes de todos los que jugaron en Ananda." : "Por ahora se muestran los puntajes jugados en este dispositivo.";
+    const rows = (data ? data[game] || [] : localBoard(game)).slice(0, 10), me = name && keyName(name);
+    const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    list.innerHTML = rows.length
+      ? rows.map(r => `<li class="${keyName(r.n) === me ? "me" : ""}"><span>${esc(r.n)}</span><b>${r.p.toLocaleString("es-AR")}</b></li>`).join("")
+      : `<li class="empty">Todavía nadie jugó. ¡Podés ser la primera persona del ranking!</li>`;
+  }
+  async function load(){
+    const { endpoint } = CONFIG.survey;
+    if (!endpoint) return render();
+    try {
+      const r = await (await fetch(endpoint + (endpoint.includes("?") ? "&" : "?") + "ranking=1")).json();
+      data = r && r.ranking ? r.ranking : null;
+    } catch { data = null; }
+    render();
+  }
+  function send(g, p, sel){
+    const el = $(sel), prev = ((data ? data[g] : localBoard(g)) || []).find(r => keyName(r.n) === keyName(name));
+    if (data) data[g] = merge(data[g], name, p);
+    const recs = get(LKEY, {}); recs[g] = merge(recs[g], name, p); set(LKEY, recs);
+    const board = data ? data[g] : recs[g], pos = board.findIndex(r => keyName(r.n) === keyName(name)) + 1;
+    if (el) el.textContent = prev && prev.p >= p
+      ? `Tu mejor puntaje sigue siendo ${prev.p.toLocaleString("es-AR")} (puesto ${pos} del ranking).`
+      : `¡Quedaste en el puesto ${pos} del ranking, ${name}!`;
+    if (g === game) render();
+    const { endpoint } = CONFIG.survey;
+    if (endpoint) fetch(endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "ranking", juego: g, nombre: name, puntos: p }) })
+      .then(() => setTimeout(load, 2500)).catch(() => {});
+  }
+  function submit(g, p, sel){
+    if (name) return send(g, p, sel);
+    pending = { g, p, sel };
+    const el = $(sel);
+    if (el){ el.innerHTML = `Para entrar al ranking, <button type="button">anotá tu nombre</button>.`; el.querySelector("button").onclick = () => ask(); }
+  }
+
+  // Diálogo "¿Quién juega?"
+  const dlg = $("#who"), inp = $("#who-name"), err = $("#who-err");
+  function ask(){
+    inp.value = name; err.textContent = "";
+    $("#who-sub").textContent = pending ? "Anotalo y tu puntaje entra al ranking de Ananda." : "Tu nombre aparece en el ranking de Ananda.";
+    dlg.showModal(); inp.focus(); inp.select();
+  }
+  $("#who-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const n = inp.value.trim().replace(/\s+/g, " "), problem = nombreProblema(n);
+    if (problem){ err.textContent = problem; inp.focus(); return; }
+    name = n; set(NKEY, name); paintName(); dlg.close(); render();
+    if (pending){ const q = pending; pending = null; send(q.g, q.p, q.sel); }
+  });
+  inp.addEventListener("input", () => err.textContent = "");
+  $("#who-cancel").onclick = () => dlg.close();
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  btn.onclick = ask;
+
+  paintName(); render(); load();
+  return { submit, setGame(g){ game = g; render(); } };
+})();
+
+// Pestañas de juegos
+(function(){
+  const tabs = [...document.querySelectorAll(".game-tabs button")];
+  function show(i, focus){
+    tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === i); t.tabIndex = j === i ? 0 : -1; $("#" + t.getAttribute("aria-controls")).hidden = j !== i; });
+    const id = tabs[i].id.slice(3);
+    if (focus) tabs[i].focus();
+    RANK.setGame(id); GAMES[id] && GAMES[id].show();
+  }
+  tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));
+  $(".game-tabs").addEventListener("keydown", e => {
+    const cur = tabs.findIndex(t => t.getAttribute("aria-selected") === "true"), n = tabs.length;
+    const k = { ArrowRight: (cur + 1) % n, ArrowLeft: (cur - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+    if (k !== undefined){ e.preventDefault(); show(k, true); }
+  });
+})();
+
+/* =========================================================
+   ROMPECABEZAS con fotos de la casa
+   ========================================================= */
+(function(){
+  const FOTOS = [
+    { src: "img/frente.jpg", w: 1800, h: 1013 },
+    { src: "img/living.jpg", w: 1800, h: 1013 },
+    { src: "img/exterior-deck.jpg", w: 1800, h: 1013 },
+    { src: "img/cocina.jpg", w: 1800, h: 1013 },
+  ];
+  const board = $("#pz"), win = $("#pz-win");
+  let n = 3, foto = Math.floor(Math.random() * FOTOS.length), order = [], sel = -1, moves = 0, t0 = 0, done = false, focusI = 0;
+
+  function build(next){
+    if (next) foto = (foto + 1) % FOTOS.length;
+    const f = FOTOS[foto];
+    board.style.setProperty("--ar", `${f.w}/${f.h}`);
+    board.style.gridTemplateColumns = `repeat(${n},1fr)`;
+    $("#pz-ref").src = f.src;
+    do { order = [...Array(n * n).keys()].sort(() => Math.random() - .5); }
+    while (order.filter((v, i) => v === i).length > Math.floor(n * n / 4));
+    sel = -1; moves = 0; t0 = 0; done = false; focusI = 0;
+    board.classList.remove("done"); win.hidden = true;
+    $("#pz-stat").textContent = "Movimientos: 0";
+    board.innerHTML = order.map((_, i) => `<button type="button" role="gridcell" tabindex="${i ? -1 : 0}"></button>`).join("");
+    paint();
+  }
+  function paint(){
+    const f = FOTOS[foto];
+    [...board.children].forEach((b, i) => {
+      const v = order[i], c = v % n, r = (v / n) | 0;
+      b.style.backgroundImage = `url(${f.src})`;
+      b.style.backgroundSize = `${n * 100}% ${n * 100}%`;
+      b.style.backgroundPosition = `${n > 1 ? c / (n - 1) * 100 : 0}% ${n > 1 ? r / (n - 1) * 100 : 0}%`;
+      b.classList.toggle("ok", v === i); b.classList.toggle("sel", i === sel);
+      b.setAttribute("aria-label", `Pieza ${i + 1}${v === i ? ", en su lugar" : ""}${i === sel ? ", elegida" : ""}`);
+    });
+  }
+  function tap(i){
+    if (done || order[i] === i) return;
+    if (sel < 0){ sel = i; return paint(); }
+    if (sel === i){ sel = -1; return paint(); }
+    if (!t0) t0 = Date.now();
+    [order[sel], order[i]] = [order[i], order[sel]];
+    sel = -1; moves++; $("#pz-stat").textContent = "Movimientos: " + moves; paint();
+    if (order.every((v, j) => v === j)) finish();
+  }
+  function finish(){
+    done = true; board.classList.add("done");
+    const secs = Math.max(1, Math.round((Date.now() - t0) / 1000)), base = { 3: 100, 4: 200, 5: 300 }[n], lim = { 3: 40, 4: 120, 5: 300 }[n];
+    const pts = base + Math.max(0, Math.round(base * (1 - secs / lim)));
+    $("#pz-win-txt").textContent = `${moves} movimientos en ${fmtTime(secs)}. Sumaste ${pts} puntos.`;
+    setTimeout(() => { win.hidden = false; burst(120); RANK.submit("rompecabezas", pts, "#pz-win-rank"); }, 700);
+  }
+  board.addEventListener("click", e => { const b = e.target.closest("button"); if (b) tap([...board.children].indexOf(b)); });
+  board.addEventListener("keydown", e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: n, ArrowUp: -n }[e.key]; if (d === undefined) return;
+    e.preventDefault();
+    const cur = [...board.children].indexOf(document.activeElement), i = cur + d;
+    if (cur < 0 || i < 0 || i >= n * n || (Math.abs(d) === 1 && ((i / n) | 0) !== ((cur / n) | 0))) return;
+    board.children[cur].tabIndex = -1; board.children[i].tabIndex = 0; board.children[i].focus();
+  });
+  document.querySelectorAll('.levels[data-game="rompecabezas"] button').forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll('.levels[data-game="rompecabezas"] button').forEach(x => x.setAttribute("aria-pressed", x === b));
+    n = +b.dataset.n; build();
+  }));
+  $("#pz-again").onclick = () => build(true);
+  GAMES.rompecabezas = { show(){ if (!order.length) build(); } };
+})();
+
+/* =========================================================
+   BLOQUES (8×8, tres piezas por tanda)
+   ========================================================= */
+(function(){
+  const cv = $("#bl"), ctx = cv.getContext("2d"), N = 8;
+  const COLS = ["#D9692E", "#A9491B", "#F2A47A", "#6B4130", "#C98B4E", "#6E8B3D"];
+  const SHAPES = [
+    [[0,0]], [[0,0],[1,0]], [[0,0],[0,1]], [[0,0],[1,0],[2,0]], [[0,0],[0,1],[0,2]],
+    [[0,0],[1,0],[2,0],[3,0]], [[0,0],[0,1],[0,2],[0,3]], [[0,0],[1,0],[2,0],[3,0],[4,0]], [[0,0],[0,1],[0,2],[0,3],[0,4]],
+    [[0,0],[1,0],[0,1],[1,1]], [[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]],
+    [[0,0],[0,1],[1,1]], [[1,0],[0,1],[1,1]], [[0,0],[1,0],[0,1]], [[0,0],[1,0],[1,1]],
+    [[0,0],[0,1],[0,2],[1,2]], [[1,0],[1,1],[1,2],[0,2]], [[0,0],[1,0],[2,0],[0,1]], [[0,0],[1,0],[2,0],[2,1]],
+    [[0,0],[1,0],[2,0],[1,1]], [[1,0],[0,1],[1,1],[2,1]], [[0,0],[0,1],[0,2],[1,1]], [[1,0],[1,1],[1,2],[0,1]],
+    [[0,0],[1,0],[2,0],[0,1],[0,2]], [[0,0],[1,0],[2,0],[2,1],[2,2]],
+  ];
+  let grid, tray, score, over, drag = null, pick = -1, flash = [], best = 0, streak = 0;
+  try { best = +localStorage.getItem("ananda-bloques-best") || 0; } catch {}
+
+  const mk = () => { const c = SHAPES[(Math.random() * SHAPES.length) | 0]; return { c, w: Math.max(...c.map(p => p[0])) + 1, h: Math.max(...c.map(p => p[1])) + 1, col: (Math.random() * COLS.length) | 0 }; };
+  const fits = (pc, gx, gy) => pc.c.every(([x, y]) => { const X = gx + x, Y = gy + y; return X >= 0 && Y >= 0 && X < N && Y < N && !grid[Y * N + X]; });
+  const fitsAny = pc => { for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (fits(pc, x, y)) return true; return false; };
+  function deal(){
+    for (let k = 0; k < 20; k++){ tray = [mk(), mk(), mk()]; if (tray.some(fitsAny)) break; }
+  }
+  function reset(){
+    grid = new Array(N * N).fill(0); score = 0; over = false; pick = -1; drag = null; streak = 0; flash = [];
+    deal(); $("#bl-win").hidden = true; stats(); draw();
+  }
+  function stats(){ $("#bl-score").textContent = "Puntos: " + score.toLocaleString("es-AR"); $("#bl-best").textContent = "Tu récord: " + best.toLocaleString("es-AR"); }
+
+  function geo(){
+    const W = cv.width, m = W * .04, cs = (W - m * 2) / N, top = m, trayY = top + cs * N + m * 1.2, slot = (W - m * 2) / 3;
+    return { W, H: cv.height, m, cs, top, trayY, slot, tcs: Math.min(cs * .6, slot / 5.2), trayH: cv.height - trayY - m * .5 };
+  }
+  function size(){
+    const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    if (!r.width) return;
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); draw();
+  }
+  function block(x, y, s, col, a = 1){
+    const r = s * .16, p = s * .05;
+    ctx.globalAlpha = a;
+    ctx.fillStyle = COLS[col]; ctx.beginPath(); ctx.roundRect(x + p, y + p, s - p * 2, s - p * 2, r); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.22)"; ctx.beginPath(); ctx.roundRect(x + p * 2, y + p * 2, s - p * 4, (s - p * 4) * .35, r * .7); ctx.fill();
+    ctx.fillStyle = "rgba(0,0,0,.14)"; ctx.fillRect(x + p * 2, y + s - p * 2.6, s - p * 4, p * .9);
+    ctx.globalAlpha = 1;
+  }
+  function trayPos(i, pc, g){
+    const cx = g.m + g.slot * (i + .5), cy = g.trayY + g.trayH / 2;
+    return { x: cx - pc.w * g.tcs / 2, y: cy - pc.h * g.tcs / 2 };
+  }
+  function anchor(g){
+    if (!drag) return null;
+    const pc = tray[drag.i], x = drag.x - pc.w * g.cs / 2, y = drag.y - pc.h * g.cs / 2 - drag.lift;
+    return { gx: Math.round((x - g.m) / g.cs), gy: Math.round((y - g.top) / g.cs), x, y };
+  }
+  function draw(){
+    if (!grid || !cv.width) return;
+    const g = geo(); ctx.clearRect(0, 0, g.W, g.H);
+    // tablero
+    ctx.fillStyle = "#4A2E22"; ctx.beginPath(); ctx.roundRect(g.m - g.cs * .12, g.top - g.cs * .12, g.cs * N + g.cs * .24, g.cs * N + g.cs * .24, g.cs * .3); ctx.fill();
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++){
+      const X = g.m + x * g.cs, Y = g.top + y * g.cs, v = grid[y * N + x];
+      if (v) block(X, Y, g.cs, v - 1);
+      else { ctx.fillStyle = (x + y) % 2 ? "#5A392A" : "#553527"; ctx.beginPath(); ctx.roundRect(X + g.cs * .05, Y + g.cs * .05, g.cs * .9, g.cs * .9, g.cs * .14); ctx.fill(); }
+    }
+    // destellos de filas/columnas limpias
+    const now = performance.now();
+    flash = flash.filter(f => now - f.t < 320);
+    flash.forEach(f => { const a = 1 - (now - f.t) / 320; ctx.fillStyle = `rgba(251,246,238,${a * .9})`; f.cells.forEach(i => ctx.fillRect(g.m + (i % N) * g.cs, g.top + ((i / N) | 0) * g.cs, g.cs, g.cs)); });
+    if (flash.length) requestAnimationFrame(draw);
+    // sombra de dónde cae la pieza
+    const an = anchor(g);
+    if (an && fits(tray[drag.i], an.gx, an.gy)){
+      const pc = tray[drag.i], rows = new Set(), cols = new Set();
+      pc.c.forEach(([x, y]) => block(g.m + (an.gx + x) * g.cs, g.top + (an.gy + y) * g.cs, g.cs, pc.col, .35));
+      // marcar líneas que se completarían
+      const tmp = grid.slice(); pc.c.forEach(([x, y]) => tmp[(an.gy + y) * N + an.gx + x] = 1);
+      for (let i = 0; i < N; i++){ if ([...Array(N).keys()].every(k => tmp[i * N + k])) rows.add(i); if ([...Array(N).keys()].every(k => tmp[k * N + i])) cols.add(i); }
+      ctx.fillStyle = "rgba(251,246,238,.22)";
+      rows.forEach(r => ctx.fillRect(g.m, g.top + r * g.cs, g.cs * N, g.cs)); cols.forEach(c => ctx.fillRect(g.m + c * g.cs, g.top, g.cs, g.cs * N));
+    }
+    // bandeja
+    tray.forEach((pc, i) => {
+      if (!pc || (drag && drag.i === i)) return;
+      const p = trayPos(i, pc, g), dim = !fitsAny(pc);
+      if (i === pick){ ctx.fillStyle = "rgba(217,105,46,.16)"; ctx.beginPath(); ctx.roundRect(g.m + g.slot * i + 4, g.trayY, g.slot - 8, g.trayH, 14); ctx.fill(); }
+      pc.c.forEach(([x, y]) => block(p.x + x * g.tcs, p.y + y * g.tcs, g.tcs, pc.col, dim ? .35 : 1));
+    });
+    // pieza arrastrada
+    if (an){ const pc = tray[drag.i]; pc.c.forEach(([x, y]) => block(an.x + x * g.cs, an.y + y * g.cs, g.cs, pc.col, .95)); }
+  }
+  function place(i, gx, gy){
+    const pc = tray[i]; if (!pc || !fits(pc, gx, gy)) return false;
+    pc.c.forEach(([x, y]) => grid[(gy + y) * N + gx + x] = pc.col + 1);
+    tray[i] = null; pick = -1;
+    const full = [];
+    for (let r = 0; r < N; r++) if ([...Array(N).keys()].every(k => grid[r * N + k])) full.push([...Array(N).keys()].map(k => r * N + k));
+    for (let c = 0; c < N; c++) if ([...Array(N).keys()].every(k => grid[k * N + c])) full.push([...Array(N).keys()].map(k => k * N + c));
+    const cleared = new Set(full.flat());
+    cleared.forEach(k => grid[k] = 0);
+    streak = full.length ? streak + 1 : 0;
+    score += pc.c.length + full.length * full.length * 10 + (full.length && streak > 1 ? streak * 5 : 0);
+    if (cleared.size){ flash.push({ cells: [...cleared], t: performance.now() }); }
+    if (tray.every(t => !t)) deal();
+    if (score > best){ best = score; try { localStorage.setItem("ananda-bloques-best", best); } catch {} }
+    stats(); draw();
+    if (!tray.some(t => t && fitsAny(t))) end();
+    return true;
+  }
+  function end(){
+    over = true;
+    $("#bl-win-txt").textContent = `Hiciste ${score.toLocaleString("es-AR")} puntos.`;
+    setTimeout(() => { $("#bl-win").hidden = false; if (score > 0){ burst(90); RANK.submit("bloques", score, "#bl-win-rank"); } else $("#bl-win-rank").textContent = ""; }, 450);
+  }
+  const pt = e => { const r = cv.getBoundingClientRect(), d = cv.width / r.width; return { x: (e.clientX - r.left) * d, y: (e.clientY - r.top) * d }; };
+  let down = null;
+  cv.addEventListener("pointerdown", e => {
+    if (over) return;
+    const g = geo(), p = pt(e);
+    down = { x: p.x, y: p.y, moved: false };
+    if (p.y > g.trayY - g.m){
+      const i = Math.min(2, Math.max(0, Math.floor((p.x - g.m) / g.slot)));
+      if (tray[i]){ drag = { i, x: p.x, y: p.y, lift: e.pointerType === "touch" ? g.cs * 1.6 : 0, active: false }; cv.setPointerCapture(e.pointerId); }
+    }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!drag || !down) return;
+    const p = pt(e);
+    if (!drag.active && Math.hypot(p.x - down.x, p.y - down.y) < cv.width * .015) return;
+    drag.active = true; down.moved = true; drag.x = p.x; drag.y = p.y; draw();
+  });
+  cv.addEventListener("pointerup", e => {
+    if (over || !down) return;
+    const g = geo(), p = pt(e);
+    if (drag && drag.active){
+      const an = anchor(g), i = drag.i; drag = null;
+      if (!an || !place(i, an.gx, an.gy)) draw();
+    } else if (drag){ pick = pick === drag.i ? -1 : drag.i; drag = null; draw(); }
+    else if (pick >= 0 && p.y < g.top + g.cs * N){
+      const pc = tray[pick], cx = Math.floor((p.x - g.m) / g.cs), cy = Math.floor((p.y - g.top) / g.cs);
+      place(pick, cx - Math.floor((pc.w - 1) / 2), cy - Math.floor((pc.h - 1) / 2));
+    }
+    down = null;
+  });
+  cv.addEventListener("pointercancel", () => { drag = null; down = null; draw(); });
+  $("#bl-again").onclick = reset;
+  addEventListener("resize", size);
+  GAMES.bloques = { show(){ size(); if (!grid) reset(); } };
+})();
+
+/* =========================================================
    JUEGO: el laberinto de Aleja
    ========================================================= */
 (function(){
@@ -1040,11 +1522,11 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
   const SP = { aleja: img("img/aleja-corre.webp"), casa: img("img/casa.webp"), pino: img("img/pino.webp") };
   const ok = i => i.complete && i.naturalWidth;
   let pines = [], tufts = [];
-  let R = 6, C = 6, cells, pos, steps, trail, facing = 1, won = false, rows = 6;
+  let R = 6, C = 6, cells, pos, steps, trail, facing = 1, won = false, rows = 6, t0 = 0;
 
   function build(){
     // filas según el nivel; columnas según la forma del tablero (más ancho en compu)
-    const r = cv.getBoundingClientRect(), ratio = r.height ? r.width / r.height : 1;
+    const r = cv.getBoundingClientRect(), ratio = r.height ? r.width / r.height : (innerWidth >= 760 ? 2 : 1);
     R = rows; C = Math.max(rows, Math.round(rows * ratio));
     cells = Array.from({ length: R * C }, () => ({ t: 1, r: 1, b: 1, l: 1, v: 0 }));
     const st = [0]; cells[0].v = 1;
@@ -1067,7 +1549,7 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
     cand.sort(() => Math.random() - .5);
     pines = cand.slice(0, Math.max(2, Math.round(R * C / 9)));
     tufts = Array.from({ length: Math.round(R * C * .5) }, () => [Math.random(), Math.random(), .6 + Math.random() * .6]);
-    pos = 0; steps = 0; trail = new Set([0]); facing = 1; won = false;
+    pos = 0; steps = 0; trail = new Set([0]); facing = 1; won = false; t0 = 0;
     $("#maze-win").hidden = true; $("#game-steps").textContent = "Pasos: 0";
     draw();
   }
@@ -1075,6 +1557,7 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
   let lastRatio = 0;
   function size(){
     const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    if (!r.width || !r.height) return;
     cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
     const ratio = Math.round(r.width / r.height * 10) / 10;
     if (lastRatio && ratio !== lastRatio && steps === 0) { lastRatio = ratio; build(); return; }
@@ -1142,12 +1625,15 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
     const [wall] = DIRS[d]; if (cells[pos][wall]) return;
     pos += d === "up" ? -C : d === "down" ? C : d === "left" ? -1 : 1;
     if (d === "left") facing = -1; if (d === "right") facing = 1;
+    if (!t0) t0 = Date.now();
     steps++; trail.add(pos); $("#game-steps").textContent = "Pasos: " + steps;
     draw();
     if (pos === R * C - 1){
       won = true;
-      $("#maze-win-txt").textContent = `Llegaste en ${steps} pasos. ¡Accio café calentito!`;
-      setTimeout(() => { $("#maze-win").hidden = false; burst(120); }, 250);
+      const secs = Math.max(1, Math.round((Date.now() - t0) / 1000)), base = { 6: 100, 9: 200, 12: 300 }[rows], lim = { 6: 45, 9: 100, 12: 200 }[rows];
+      const pts = base + Math.max(0, Math.round(base * (1 - secs / lim)));
+      $("#maze-win-txt").textContent = `Llegaste en ${steps} pasos y ${fmtTime(secs)}. Sumaste ${pts} puntos.`;
+      setTimeout(() => { $("#maze-win").hidden = false; burst(120); RANK.submit("laberinto", pts, "#maze-win-rank"); }, 250);
     }
   }
 
@@ -1171,12 +1657,13 @@ gd.addEventListener("click", e => { if (e.target.id === "gd-scroll") gd.close();
   });
   // botones
   document.querySelectorAll(".pad button").forEach(b => b.addEventListener("click", () => move(b.dataset.d)));
-  document.querySelectorAll(".levels button").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll(".levels button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll('.levels[data-game="laberinto"] button').forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll('.levels[data-game="laberinto"] button').forEach(x => x.setAttribute("aria-pressed", x === b));
     rows = +b.dataset.n; build();
   }));
   $("#maze-again").onclick = build;
   addEventListener("resize", size);
+  GAMES.laberinto = { show(){ size(); if (!steps) build(); } };
   size(); build();
 })();
 
@@ -1191,7 +1678,7 @@ const links = [...document.querySelectorAll(".nav a")];
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) links.forEach(l => { const on = l.getAttribute("href") === "#" + e.target.id; l.classList.toggle("on", on); if (on && innerWidth < 900) l.scrollIntoView({ inline: "nearest", block: "nearest" }); });
 }), { rootMargin: "-45% 0px -50% 0px" });
-["telefonos","inventario","fotos","instructivos","heladera","historia","juego","encuesta"].forEach(id => io.observe(document.getElementById(id)));
+["telefonos","inventario","fotos","instructivos","heladera","historia","juegos","encuesta"].forEach(id => io.observe(document.getElementById(id)));
 const navUl = document.querySelector(".nav ul");
 const navEnd = () => navUl.classList.toggle("at-end", navUl.scrollLeft + navUl.clientWidth >= navUl.scrollWidth - 4);
 navUl.addEventListener("scroll", navEnd, { passive: true }); addEventListener("resize", navEnd); navEnd();
